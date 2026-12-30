@@ -21,7 +21,10 @@ Single-page app statica e responsive (PC e telefono) pubblicata con GitHub Pages
 
 ### Video demo (verticali, per il telefono)
 
-Clip brevi mute con didascalie, pensate per essere inviate su WhatsApp insieme al link. Disponibili in `videos/` e pubblicate anche online:
+Clip brevi mute con didascalie, pensate per essere inviate su WhatsApp insieme al link. Disponibili in `videos/` e pubblicate anche online.
+
+- **Pagina download da telefono:** <https://lfenderico26.github.io/antimo-demo/video.html> (anteprime, pulsanti “Scarica video” e ZIP unico)
+- **ZIP con tutti e 3 i video:** <https://lfenderico26.github.io/antimo-demo/videos/antimo-demo-video.zip>
 
 | Video | Durata | Cosa mostra | Link diretto |
 | --- | --- | --- | --- |
