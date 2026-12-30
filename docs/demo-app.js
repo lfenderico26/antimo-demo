@@ -77,16 +77,8 @@
       <div class="ap-body">
         <div class="ap-hello"><div><small>Mercoledì 20 gennaio</small><h2>Ciao, Luca</h2></div><span class="ap-avatar">LB</span></div>
         ${nextHtml}
-        <div class="ap-reminder"><span class="ar-ic">${ic('bell')}</span><div><strong>Promemoria attivo</strong><span>Notifica push 24 ore prima</span></div><span class="ap-toggle" aria-hidden="true"></span></div>
-        <div class="ap-quick">
-          <button type="button" class="accent" data-ap="new-book"><span class="aq-top">${ic('plus')}</span><span><strong>Prenota</strong><br><small>Nuovo appuntamento</small></span></button>
-          <button type="button" data-ap="go-reservations"><span class="aq-top">${ic('calendar')}</span><span><strong>Prenotazioni</strong><br><small>${upcoming.length} in programma</small></span></button>
-        </div>
-        <div class="ap-sec-title"><strong>I più richiesti</strong><span>Vedi tutti</span></div>
-        ${['combo', 'taglio'].map(id => {
-          const s = SERVICE_MAP[id];
-          return `<div class="ap-service-row"><span class="asr-ic">${ic(s.icon)}</span><div><strong>${esc(s.name)}</strong><span>${s.dur} min · € ${s.price}</span></div><button type="button" class="asr-plus" data-ap-book="${s.id}" aria-label="Prenota ${esc(s.name)}">${ic('plus')}</button></div>`;
-        }).join('')}
+        ${next ? `<button type="button" class="ap-primary accent ap-home-cta" data-ap="new-book">${ic('plus')} Prenota un appuntamento</button>` : ''}
+        <p class="ap-note ap-home-note">${ic('shield')} Prenotazione gratuita: paghi in salone.</p>
       </div>
       ${tabbar('home')}
     </div>`;
@@ -165,7 +157,7 @@
 
   /* ---------- Prenotazione (dentro il telefono) ---------- */
   function freshBook(serviceId) {
-    return { step: 1, serviceId: serviceId || null, barberId: null, dayId: '2027-01-21', slot: null, customer: { name: 'Luca Bianchi', phone: '+39 333 123 4567' }, confirmed: null };
+    return { step: 1, serviceId: serviceId || null, barberId: null, dayId: '2027-01-21', slot: null, customer: { name: 'Luca Bianchi', phone: '' }, confirmed: null };
   }
   function openBook(serviceId) {
     app.screen = 'book'; app.book = freshBook(serviceId); app.panel = null; renderApp();
@@ -228,8 +220,7 @@
           <div class="ap-srow total"><span>Totale in salone</span><b>€ ${svc.price}</b></div>
         </div>
         <label class="ap-input-label"><span>Nome e cognome</span><input id="apName" type="text" value="${esc(b.customer.name)}" autocomplete="name"></label>
-        <label class="ap-input-label"><span>Telefono</span><input id="apPhone" type="tel" value="${esc(b.customer.phone)}" autocomplete="tel"></label>
-        <p class="ap-note">${ic('bell')} Ti invieremo una notifica push con il promemoria e il link per gestire l’appuntamento.</p>`;
+        <p class="ap-note">${ic('bell')} Ti invieremo una notifica push il giorno prima dell’appuntamento.</p>`;
       footHtml = `<button type="button" class="ap-primary accent" data-apb-action="confirm">${ic('check')} Conferma prenotazione</button>`;
     }
 
@@ -358,7 +349,6 @@
     el.addEventListener('input', e => {
       if (!app.book) return;
       if (e.target.id === 'apName') app.book.customer.name = e.target.value;
-      if (e.target.id === 'apPhone') app.book.customer.phone = e.target.value;
     });
     const reset = document.getElementById('appReset');
     if (reset) reset.addEventListener('click', () => { app = { screen: 'home', book: null, panel: null }; renderApp(); });

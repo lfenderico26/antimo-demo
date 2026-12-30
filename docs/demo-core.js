@@ -109,7 +109,7 @@
   /* Richieste di esempio: apptKey punta a un appuntamento dell'agenda di esempio */
   const SAMPLE_REQUESTS = [
     { id: 's1', name: 'Elena Bianchi', initials: 'EB', tone: 'warm', service: 'Barba e rifinitura', barberId: 'marco', type: 'move', apptKey: '2027-01-21|marco|11:30', from: { dayId: '2027-01-21', slot: '11:30' }, to: { dayId: '2027-01-22', slot: '10:00' }, when: '2 min fa', source: 'app' },
-    { id: 's2', name: 'Paolo Greco', initials: 'PG', tone: 'green', service: 'Taglio + barba', barberId: 'marco', type: 'cancel', apptKey: '2027-01-21|marco|15:00', from: { dayId: '2027-01-21', slot: '15:00' }, reason: 'Imprevisto di lavoro', when: '18 min fa', source: 'wa' },
+    { id: 's2', name: 'Paolo Greco', initials: 'PG', tone: 'green', service: 'Taglio + barba', barberId: 'marco', type: 'cancel', apptKey: '2027-01-21|marco|15:00', from: { dayId: '2027-01-21', slot: '15:00' }, reason: 'Imprevisto di lavoro', when: '18 min fa', source: 'site' },
     { id: 's3', name: 'Sara Conti', initials: 'SC', tone: 'blue', service: 'Taglio bambino', barberId: 'luca', type: 'move', apptKey: '2027-01-23|luca|12:30', from: { dayId: '2027-01-23', slot: '12:30' }, to: { dayId: '2027-01-23', slot: '16:30' }, when: '1 h fa', source: 'site' }
   ];
 
@@ -141,7 +141,6 @@
     if (f.getFullYear() === t.getFullYear() && f.getMonth() === t.getMonth()) return `${f.getDate()} – ${t.getDate()} ${MONTHS[t.getMonth()]} ${t.getFullYear()}`;
     return `${f.getDate()} ${MONTHS[f.getMonth()]} – ${t.getDate()} ${MONTHS[t.getMonth()]} ${t.getFullYear()}`;
   }
-  function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
 
   const apptKey = (dayId, barberId, slot) => dayId + '|' + barberId + '|' + slot;
   const SLOT_BLOCK = 50;
@@ -282,7 +281,7 @@
     let body = '', foot = '';
     if (bk.confirmed) {
       const b = bk.confirmed; const svc = SERVICE_MAP[b.serviceId]; const barber = resolveBarber(b.barberId, b.dayId, b.slot);
-      const note = b.source === 'dashboard' ? 'L’appuntamento è stato inserito in agenda.' : (b.source === 'site' ? 'Ti abbiamo inviato la conferma. Il promemoria arriverà su WhatsApp il giorno prima, con il link per spostare o disdire.' : 'Trovi la prenotazione nella tua app, con notifica push il giorno prima.');
+      const note = b.source === 'dashboard' ? 'L’appuntamento è stato inserito in agenda.' : (b.source === 'site' ? 'Ti abbiamo inviato la conferma. Aggiungi l’appuntamento al calendario per non dimenticarlo.' : 'Trovi la prenotazione nella tua app, con notifica push il giorno prima.');
       body = `<div class="bk-done">
         <div class="bk-check">${ic('check')}</div>
         <h3>${b.source === 'dashboard' ? 'Appuntamento aggiunto' : 'Tutto pronto!'}</h3>
@@ -327,9 +326,9 @@
         </div>
         <div class="bk-fields">
           <label><span>Nome e cognome</span><input id="bkName" type="text" value="${esc(bk.customer.name)}" autocomplete="name"></label>
-          <label><span>Telefono / WhatsApp</span><input id="bkPhone" type="tel" value="${esc(bk.customer.phone)}" autocomplete="tel"></label>
+          <label><span>Telefono</span><input id="bkPhone" type="tel" value="${esc(bk.customer.phone)}" autocomplete="tel"></label>
         </div>
-        <p class="bk-note">${ic('shield')} ${bk.mode === 'dashboard' ? 'L’appuntamento comparirà subito nell’agenda del giorno selezionato.' : 'Nessun pagamento online: si paga in salone. Il promemoria arriva il giorno prima.'}</p>`;
+        <p class="bk-note">${ic('shield')} ${bk.mode === 'dashboard' ? 'L’appuntamento comparirà subito nell’agenda del giorno selezionato.' : 'Nessun pagamento online: si paga in salone. Potrai aggiungere l’appuntamento al calendario.'}</p>`;
       foot = `<button class="btn btn-primary" data-bk-action="confirm" type="button">${ic('check')} ${bk.mode === 'dashboard' ? 'Aggiungi all’agenda' : 'Conferma prenotazione'}</button>`;
     }
 
@@ -493,7 +492,6 @@
         <div class="req-actions">
           <button class="r-btn approve" type="button" data-req-action="approve">${ic('check')} Approva</button>
           <button class="r-btn decline" type="button" data-req-action="reject">Rifiuta</button>
-          <button class="r-wa js-wa" type="button" aria-label="Scrivi su WhatsApp" data-msg="Ciao ${esc(r.name)}! Ti scriviamo da Antimo Barberia riguardo alla tua richiesta."><svg class="ic wa-fill"><use href="#i-wa"/></svg></button>
         </div>
       </div>`;
     }).join('');
@@ -530,7 +528,7 @@
     }
     saveState(); emit(); renderDashboard();
     if (approved) toast(req.type === 'move' ? 'Spostamento approvato · cliente avvisato' : 'Disdetta approvata · slot liberato');
-    else toast('Richiesta rifiutata · il cliente riceverà un messaggio', true);
+    else toast('Richiesta rifiutata · il cliente vedrà l’aggiornamento nell’app', true);
   }
   function renderClosure() {
     const c = state.closure || { from: '2027-02-08', to: '2027-02-15', notify: true };
@@ -583,8 +581,8 @@
       }
       const book = e.target.closest('[data-book]');
       if (book) { e.preventDefault(); openBooking(book.dataset.bookMode || 'site', book.dataset.book || null); return; }
-      const wa = e.target.closest('.js-wa');
-      if (wa) { e.preventDefault(); window.open(waLink(wa.dataset.msg || 'Ciao Antimo! Vorrei prenotare un appuntamento.'), '_blank', 'noopener'); return; }
+      const store = e.target.closest('[data-store]');
+      if (store) { e.preventDefault(); toast('Demo: il download da ' + store.dataset.store + ' non è attivo. Prova l’app nella sezione App cliente.', true); return; }
     });
 
     window.addEventListener('hashchange', () => {
@@ -644,7 +642,7 @@
   window.Antimo = {
     ic, esc, SERVICES, SERVICE_MAP, BARBERS, BARBER_MAP, DAYS, DAY_MAP, SLOTS, state, saveState, emit,
     allRequests, pendingRequests, latestRequestFor, requestStatus, isBusy, isSlotAvailable, resolveBarber,
-    fmtDaySlot, fmtDayLong, slotMinutes, toast, waLink, downloadICS, SAMPLE_APP_BOOKING
+    fmtDaySlot, fmtDayLong, slotMinutes, toast, downloadICS, SAMPLE_APP_BOOKING
   };
   document.addEventListener('DOMContentLoaded', initCore);
 })();

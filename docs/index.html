@@ -26,7 +26,8 @@
     <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 6-2.5 7.5h17C20.5 15 18 15 18 9Z"/><path d="M9.8 20a2.5 2.5 0 0 0 4.4 0"/></symbol>
     <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3v17.5M12 20.5a2.5 2.5 0 0 0 2.5-2.5M3 12a9 9 0 0 1 18 0c-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0Z"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 2.9 2.4 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.2-.9-2.2-3.2ZM14.4 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2-.5 2.7-1.3Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M4.5 3.6v16.8c0 .4.5.7.8.4l10-8.4c.3-.2.3-.6 0-.8l-10-8.4c-.3-.3-.8 0-.8.4Zm12.2 6.7 2.6 1.5c.5.3.5 1 0 1.3l-2.6 1.5-2.7-2.2 2.7-2.1Z"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
@@ -89,8 +90,10 @@
             <nav class="site-links" aria-label="Sito">
               <a href="#sito-servizi" data-scroll="sito-servizi">Servizi</a>
               <a href="#sito-come" data-scroll="sito-come">Come funziona</a>
+              <a href="#sito-app" data-scroll="sito-app">App</a>
               <a href="#sito-team" data-scroll="sito-team">Team</a>
-              <a href="#sito-contatti" data-scroll="sito-contatti">Dove siamo</a>
+              <a href="#sito-salone" data-scroll="sito-salone">Salone</a>
+              <a href="#sito-domande" data-scroll="sito-domande">Domande</a>
             </nav>
             <div class="site-nav-actions">
               <button class="btn btn-sm btn-primary" data-book="" data-book-mode="site">Prenota</button>
@@ -101,15 +104,15 @@
             <div class="site-hero-copy">
               <span class="kicker"><span class="stripe"></span> Barberia contemporanea · Milano</span>
               <h2>Il tuo taglio,<br><em>senza pensieri.</em></h2>
-              <p>Taglio, barba e cura di sé, con chi ti conosce già. Scegli il tuo momento e vieni a trovarci: al resto pensiamo noi.</p>
+              <p>Taglio, barba e cura di sé, con chi ti conosce già. Prenota dal sito o dall’app: scegli il tuo momento e al resto pensiamo noi.</p>
               <div class="site-hero-actions">
                 <button class="btn btn-primary btn-lg" data-book="" data-book-mode="site">Prenota un appuntamento <svg class="ic"><use href="#i-arrow-right"/></svg></button>
-                <button class="btn btn-wa btn-lg js-wa" data-msg="Ciao Antimo! Vorrei prenotare un appuntamento."><svg class="ic wa-fill"><use href="#i-wa"/></svg> Prenota su WhatsApp</button>
+                <button class="btn btn-ghost btn-lg" type="button" data-scroll="sito-app"><svg class="ic"><use href="#i-download"/></svg> Scarica l’app</button>
               </div>
               <ul class="pano-points">
                 <li><svg class="ic"><use href="#i-check"/></svg> Conferma immediata</li>
-                <li><svg class="ic"><use href="#i-check"/></svg> Promemoria su WhatsApp</li>
-                <li><svg class="ic"><use href="#i-check"/></svg> Sposta o disdici dal link</li>
+                <li><svg class="ic"><use href="#i-check"/></svg> Promemoria push</li>
+                <li><svg class="ic"><use href="#i-check"/></svg> Sposta o disdici dall’app</li>
               </ul>
             </div>
             <div class="site-hero-visual">
@@ -159,20 +162,44 @@
             <div class="site-how-grid">
               <div class="how-item"><span class="how-n">01</span><h4>Scegli servizio e orario</h4><p>Vedi solo gli slot davvero liberi, aggiornati in tempo reale.</p></div>
               <div class="how-item"><span class="how-n">02</span><h4>Confermi in un attimo</h4><p>Niente attese: la conferma è immediata, con tutti i dettagli.</p></div>
-              <div class="how-item"><span class="how-n">03</span><h4>Ricevi il promemoria</h4><p>Il giorno prima ti scriviamo su WhatsApp con il link per spostare o disdire.</p></div>
+              <div class="how-item"><span class="how-n">03</span><h4>Gestisci tutto dall’app</h4><p>Promemoria, spostamenti e disdette: ti basta il telefono.</p></div>
             </div>
-            <div class="wa-demo">
-              <div class="wa-demo-ic"><svg class="ic wa-fill"><use href="#i-wa"/></svg></div>
-              <div class="wa-demo-chat">
-                <span class="wa-bubble in">Ciao! Vorrei prenotare per domani.</span>
-                <span class="wa-bubble out">Ciao!</span>
-                <span class="wa-bubble out">Puoi prenotare in 30 secondi qui: <b>antimo.it/prenota</b> ✂️</span>
+            <button class="site-how-link" type="button" data-scroll="sito-app">Scopri l’app Antimo <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+          </section>
+
+          <section class="site-app" id="sito-app">
+            <div class="site-app-copy">
+              <span class="kicker"><span class="stripe"></span> App Antimo</span>
+              <h3>Il salone,<br><em>in tasca.</em></h3>
+              <p>Prenoti, controlli e sposti i tuoi appuntamenti dall’app. La conferma e il promemoria arrivano direttamente sul telefono.</p>
+              <ul class="site-app-list">
+                <li><svg class="ic"><use href="#i-check"/></svg> Prenotazione in due tocchi</li>
+                <li><svg class="ic"><use href="#i-check"/></svg> Sposta o disdici quando vuoi</li>
+                <li><svg class="ic"><use href="#i-check"/></svg> Promemoria push il giorno prima</li>
+              </ul>
+              <div class="store-row">
+                <button type="button" class="store-btn" data-store="App Store"><svg class="ic ic-fill"><use href="#i-apple"/></svg><span>Scarica su<strong>App Store</strong></span></button>
+                <button type="button" class="store-btn" data-store="Google Play"><svg class="ic ic-fill"><use href="#i-play"/></svg><span>Disponibile su<strong>Google Play</strong></span></button>
               </div>
-              <div class="wa-demo-copy">
-                <small>Risposta automatica</small>
-                <strong>Il tuo WhatsApp lavora anche quando sei in poltrona.</strong>
-                <p>Chi scrive al salone riceve subito il link di prenotazione. Nessun messaggio lasciato senza risposta.</p>
-                <button class="btn btn-light btn-sm js-wa" data-msg="Ciao Antimo! Vorrei prenotare un appuntamento."><svg class="ic wa-fill"><use href="#i-wa"/></svg> Prova il messaggio</button>
+              <button type="button" class="site-app-try" data-nav="app">Prova l’app nella demo <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+            </div>
+            <div class="site-app-visual" aria-hidden="true">
+              <div class="app-preview">
+                <div class="app-preview-phone">
+                  <div class="app-preview-screen">
+                    <div class="mp-status"><span>9:41</span><i></i></div>
+                    <span class="mp-date">Mercoledì 20 gennaio</span>
+                    <strong class="mp-hello">Ciao, Luca</strong>
+                    <div class="mp-card">
+                      <span class="mp-pill">Confermato</span>
+                      <small>Prossimo appuntamento</small>
+                      <b>Taglio + barba</b>
+                      <span class="mp-when">Gio 21 · ore 16:30 · Marco</span>
+                    </div>
+                    <div class="mp-cta">Prenota un appuntamento</div>
+                    <div class="mp-tabs"><b>Home</b><span>Prenota</span><span>Prenotazioni</span></div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -192,15 +219,114 @@
             </div>
           </section>
 
-          <section class="site-cta" id="sito-contatti">
-            <div>
-              <span class="kicker light"><span class="stripe"></span> Ti aspettiamo in Via Tortona 14</span>
-              <h3>La prossima poltrona<br><em>è già la tua.</em></h3>
-              <p>Mar–Ven 9:00–20:00 · Sab 9:00–18:00 · Domenica e lunedì chiuso</p>
+          <section class="site-salon" id="sito-salone">
+            <div class="site-sec-head">
+              <div>
+                <span class="kicker"><span class="stripe"></span> Il salone</span>
+                <h3>Un posto dove<br><em>fermarsi un attimo.</em></h3>
+              </div>
+              <p>Luci calde, legno, pelle e la calma che serve. Ti ascoltiamo prima di prendere le forbici.</p>
             </div>
-            <div class="site-cta-actions">
-              <button class="btn btn-primary btn-lg" data-book="" data-book-mode="site">Prenota ora <svg class="ic"><use href="#i-arrow-right"/></svg></button>
-              <button class="btn btn-outline-light btn-lg js-wa" data-msg="Ciao Antimo! Vorrei prenotare un appuntamento."><svg class="ic wa-fill"><use href="#i-wa"/></svg> Scrivi su WhatsApp</button>
+            <div class="site-salon-grid">
+              <div class="site-salon-photo"><img src="assets/images/interior.jpg" alt="Interno del salone Antimo Barberia"></div>
+              <div class="site-salon-card">
+                <div>
+                  <h4>Ti ascoltiamo prima<br>di <em>prendere le forbici.</em></h4>
+                  <p>Ogni testa è diversa, ogni barba anche. Partiamo sempre da una domanda semplice: come ti piace portarli? Poi costruiamo insieme il taglio che ti somiglia, anche quando torni a casa.</p>
+                  <div class="site-salon-quote"><span class="quote-avatar">a</span><div><strong>Antimo</strong><span>Fondatore di Antimo Barberia</span></div></div>
+                </div>
+                <div class="site-facts">
+                  <div><strong>3</strong><span>poltrone, tutte su appuntamento</span></div>
+                  <div><strong>5</strong><span>giorni aperti, dal martedì al sabato</span></div>
+                  <div><strong>1</strong><span>caffè offerto, se hai due minuti</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="site-reviews" id="sito-recensioni">
+            <div class="site-reviews-grid">
+              <div class="site-reviews-head">
+                <span class="kicker"><span class="stripe"></span> Dicono di noi</span>
+                <h3>Ti siedi,<br><em>ti riconoscono.</em></h3>
+                <p>Un taglio che ti somiglia, ogni volta. Il resto sono chiacchiere da poltrona.</p>
+              </div>
+              <div class="site-reviews-cards">
+                <article class="review-card big">
+                  <span class="stars" aria-label="5 stelle su 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+                  <blockquote>«Sono entrato per un taglio e sono uscito con l’unica barba che riesco davvero a portare. Ti ascoltano prima di prendere le forbici.»</blockquote>
+                  <div class="review-person"><span class="avatar">AR</span><div><strong>Andrea R.</strong><span>Taglio + barba · con Marco</span></div></div>
+                </article>
+                <article class="review-card">
+                  <span class="stars" aria-label="5 stelle su 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+                  <p>«Prenoto dal telefono in due tocchi e, se cambiano i piani, sposto tutto senza telefonare a nessuno.»</p>
+                  <div class="review-person"><span class="avatar dark">MC</span><div><strong>Matteo C.</strong><span>Taglio classico · con Luca</span></div></div>
+                </article>
+                <article class="review-card">
+                  <span class="stars" aria-label="5 stelle su 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+                  <p>«Finalmente un posto dove sai già chi ti taglia e quanto aspetti. Un lusso semplice.»</p>
+                  <div class="review-person"><span class="avatar green">EB</span><div><strong>Elena B.</strong><span>Taglio bambino · con Davide</span></div></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="site-faq" id="sito-domande">
+            <div class="site-faq-grid">
+              <div class="site-faq-head">
+                <span class="kicker"><span class="stripe"></span> Domande frequenti</span>
+                <h3>Prima di<br><em>prenotare.</em></h3>
+                <p>Le risposte alle domande che ci fanno più spesso. Per altro, chiamaci al 02 1234 5678.</p>
+              </div>
+              <div class="site-faq-list">
+                <details open>
+                  <summary>Devo scaricare l’app per prenotare? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+                  <div class="faq-a">No. Puoi prenotare direttamente dal sito con le stesse funzioni. Se preferisci avere tutto a portata di mano, scarica l’app Antimo da App Store o Google Play.</div>
+                </details>
+                <details>
+                  <summary>Come sposto o disdico un appuntamento? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+                  <div class="faq-a">Dall’app, nella sezione “Prenotazioni”, trovi i pulsanti per spostare o disdire. Se hai prenotato dal sito, chiama il salone al 02 1234 5678: pensiamo noi alla modifica.</div>
+                </details>
+                <details>
+                  <summary>Posso scegliere da quale barbiere andare? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+                  <div class="faq-a">Certo. Durante la prenotazione puoi selezionare Marco, Luca o Davide e vedere solo gli orari disponibili per lui. Se non hai preferenze, ti assegniamo il primo posto libero.</div>
+                </details>
+                <details>
+                  <summary>Riceverò un promemoria prima dell’appuntamento? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+                  <div class="faq-a">Sì. Se prenoti dall’app, il promemoria arriva come notifica push il giorno prima. Se prenoti dal sito, puoi aggiungere l’appuntamento al calendario con un tocco.</div>
+                </details>
+                <details>
+                  <summary>Si paga online? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+                  <div class="faq-a">No. La prenotazione è gratuita e si paga in salone, alla fine del servizio.</div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <section class="site-cta" id="sito-contatti">
+            <div class="site-cta-main">
+              <span class="kicker light"><span class="stripe"></span> Antimo Barberia · Milano</span>
+              <h3>La prossima poltrona<br><em>è già la tua.</em></h3>
+              <div class="site-cta-actions">
+                <button class="btn btn-primary btn-lg" data-book="" data-book-mode="site">Prenota ora <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+                <button class="btn btn-outline-light btn-lg" type="button" data-scroll="sito-app"><svg class="ic"><use href="#i-download"/></svg> Scarica l’app</button>
+              </div>
+            </div>
+            <div class="site-contact-cols">
+              <div class="contact-block">
+                <h4>Dove siamo</h4>
+                <p>Via Tortona 14<br>20144 Milano</p>
+              </div>
+              <div class="contact-block">
+                <h4>Orari</h4>
+                <div class="hours-row"><span>Martedì – Venerdì</span><span>9:00 – 20:00</span></div>
+                <div class="hours-row"><span>Sabato</span><span>9:00 – 18:00</span></div>
+                <div class="hours-row"><span>Domenica – Lunedì</span><span>Chiuso</span></div>
+              </div>
+              <div class="contact-block">
+                <h4>Contatti</h4>
+                <p>02 1234 5678<br>ciao@antimobarberia.it</p>
+              </div>
             </div>
           </section>
 
@@ -211,8 +337,7 @@
             </div>
             <p>Via Tortona 14, Milano · <span>Dati e contenuti di esempio</span></p>
             <p>© 2027 Antimo Barberia</p>
-          </footer>
-    </div>
+          </footer>    </div>
   </section>
 
   <!-- ==================================================== -->
@@ -226,24 +351,18 @@
       </div>
 
       <div class="app-stage">
-        <aside class="app-side">
-          <div class="side-card">
-            <h3>Cosa provare</h3>
-            <ol class="try-list">
-              <li><span>1</span><div><strong>Prenota un servizio</strong><p>Tocca “Prenota” e scegli servizio, barbiere e orario.</p></div></li>
-              <li><span>2</span><div><strong>Sposta o disdici</strong><p>Da “Prenotazioni” invia la richiesta al salone.</p></div></li>
-              <li><span>3</span><div><strong>Approva in dashboard</strong><p>La richiesta compare tra quelle da gestire.</p></div></li>
-            </ol>
-            <a class="btn btn-ink btn-sm btn-full" href="#dashboard" data-nav="dashboard">Vai alla dashboard <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-          </div>
-        </aside>
-
         <div class="app-phone-wrap">
           <div class="phone phone-live">
             <div class="phone-notch"></div>
             <div class="phone-screen" id="appScreen" aria-live="polite"><!-- JS --></div>
           </div>
-          <button class="app-reset" id="appReset" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Ricomincia app</button>
+          <div class="app-under">
+            <p class="app-tip">Tocca <b>Prenota</b> per un nuovo appuntamento oppure <b>Prenotazioni</b> per spostare o disdire.</p>
+            <div class="app-links">
+              <a class="app-reset" href="#dashboard" data-nav="dashboard">Vai alla dashboard <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+              <button class="app-reset" id="appReset" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Ricomincia app</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -281,7 +400,6 @@
           <div class="side-group">
             <span class="side-label">Il salone</span>
             <nav class="side-nav">
-              <a class="side-link" href="#dashboard"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp <span class="side-dot"></span></a>
               <a class="side-link" href="#dashboard"><svg class="ic"><use href="#i-sliders"/></svg> Impostazioni</a>
             </nav>
           </div>
@@ -303,7 +421,7 @@
             <div class="dash-top-left">
               <span class="dash-mobile-brand"><span class="brand-mark">a</span></span>
               <div class="top-crumb"><span>Gestione</span> <svg class="ic"><use href="#i-chev-right"/></svg> <b>Agenda</b></div>
-              <span class="top-status"><i></i> WhatsApp collegato</span>
+              <span class="top-status"><i></i> Agenda sincronizzata</span>
             </div>
             <div class="dash-top-right">
               <div class="search"><svg class="ic"><use href="#i-search"/></svg> Cerca cliente o appuntamento</div>
@@ -416,7 +534,7 @@
                   <div class="avail-rows">
                     <div class="arow"><span>Orari del salone</span><b>Mar–Ven 9–20 · Sab 9–18</b></div>
                     <div class="arow"><span>Giorni di chiusura</span><b>Domenica e lunedì</b></div>
-                    <div class="arow"><span>Link di prenotazione su WhatsApp</span><b class="on"><i></i> Attivo</b></div>
+                    <div class="arow"><span>App Antimo</span><b class="on"><i></i> iOS e Android</b></div>
                   </div>
                 </section>
               </div>

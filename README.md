@@ -10,13 +10,14 @@ Single-page app statica e responsive (PC e telefono) pubblicata con GitHub Pages
 
 | Sezione | Cosa si può provare |
 | --- | --- |
-| `#sito` (predefinita) | Landing completa a tutta pagina con prenotazione in 4 step (servizio → barbiere → giorno/ora → conferma), download `.ics`, bottoni WhatsApp |
-| `#app` | Telefono interattivo: nuova prenotazione, sposta o disdici; le richieste arrivano in dashboard |
-| `#dashboard` | Agenda per barbiere con selettore giorni, KPI dinamici, Approva/Rifiuta richieste, ferie, nuova prenotazione |
+| `#sito` (predefinita) | Landing completa a tutta pagina: hero, servizi, come funziona, download app (App Store / Google Play, pulsanti demo), team, salone, recensioni, FAQ, contatti e orari; prenotazione in 4 step (servizio → barbiere → giorno/ora → conferma) e `.ics` |
+| `#app` | Telefono del cliente al centro, home essenziale: prossimo appuntamento, nuova prenotazione in 4 step, sposta o disdici; le richieste arrivano in dashboard |
+| `#dashboard` | Agenda per barbiere con selettore giorni, KPI dinamici, Approva/Rifiuta richieste, ferie e disponibilità, nuova prenotazione |
 
 - Sorgenti demo: `docs/index.html`, `docs/demo.css`, `docs/tokens.css`, `docs/demo-core.js`, `docs/demo-app.js`, `docs/assets/`. La demo non dipende da `src/`.
 - Lo stato della demo è salvato in `localStorage` (chiave `antimo_demo_v4`); il pulsante "Ricomincia demo" lo azzera.
-- Dati, prezzi, nomi e orari sono tutti di esempio.
+- Dati, prezzi, nomi, recensioni e orari sono tutti di esempio. I pulsanti App Store / Google Play sono segnaposto demo (mostrano un avviso, nessun download reale).
+- Nessuna integrazione WhatsApp: la demo non usa WhatsApp né link `wa.me`.
 
 ### Pubblicare / aggiornare la demo
 
