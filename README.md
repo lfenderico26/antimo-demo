@@ -15,7 +15,7 @@ Single-page app statica e responsive (PC e telefono) pubblicata con GitHub Pages
 | `#dashboard` | Agenda per barbiere con selettore giorni, KPI dinamici, Approva/Rifiuta richieste, ferie e disponibilità, nuova prenotazione |
 
 - Sorgenti demo: `docs/index.html`, `docs/demo.css`, `docs/tokens.css`, `docs/demo-core.js`, `docs/demo-app.js`, `docs/assets/`. La demo non dipende da `src/`.
-- Lo stato della demo è salvato in `localStorage` (chiave `antimo_demo_v4`); il pulsante "Ricomincia demo" lo azzera.
+- Lo stato della demo è salvato in `localStorage` (chiave `antimo_demo_v5`); il pulsante "Ricomincia demo" lo azzera.
 - Dati, prezzi, nomi, recensioni e orari sono tutti di esempio. I pulsanti App Store / Google Play sono segnaposto demo (mostrano un avviso, nessun download reale).
 - Nessuna integrazione WhatsApp: la demo non usa WhatsApp né link `wa.me`.
 

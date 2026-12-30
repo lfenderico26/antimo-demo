@@ -381,7 +381,15 @@
       if (e.target.id === 'apName') app.book.customer.name = e.target.value;
     });
     const reset = document.getElementById('appReset');
-    if (reset) reset.addEventListener('click', () => { app = { screen: 'home', book: null, panel: null }; renderApp(); });
+    if (reset) reset.addEventListener('click', () => {
+      try {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('antimo_demo_') === 0) localStorage.removeItem(k);
+        }
+      } catch (e) { /* ignore */ }
+      location.reload();
+    });
     document.addEventListener('antimo:change', renderApp);
     renderApp();
   }

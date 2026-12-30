@@ -116,7 +116,7 @@
   const SAMPLE_APP_BOOKING = { key: 'sample-app', sample: true, name: 'Luca Bianchi', serviceId: 'combo', barberId: 'marco', dayId: '2027-01-21', slot: '16:30', price: 40, dur: 50, source: 'app' };
 
   /* ---------- Store ---------- */
-  const KEY = 'antimo_demo_v4';
+  const KEY = 'antimo_demo_v5';
   const freshState = () => ({ bookings: [], requests: [], handled: {}, mods: {}, closure: { from: '2027-02-08', to: '2027-02-15', notify: true } });
   let state = loadState();
   function loadState() {
