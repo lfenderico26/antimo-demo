@@ -19,6 +19,16 @@ Single-page app statica e responsive (PC e telefono) pubblicata con GitHub Pages
 - Dati, prezzi, nomi, recensioni e orari sono tutti di esempio. I pulsanti App Store / Google Play sono segnaposto demo (mostrano un avviso, nessun download reale).
 - Nessuna integrazione WhatsApp: la demo non usa WhatsApp né link `wa.me`.
 
+### Video demo (verticali, per il telefono)
+
+Clip brevi mute con didascalie, pensate per essere inviate su WhatsApp insieme al link. Disponibili in `videos/` e pubblicate anche online:
+
+| Video | Durata | Cosa mostra | Link diretto |
+| --- | --- | --- | --- |
+| `antimo-demo-01-sito-web.mp4` | 27 s | Landing completa e prenotazione in 4 passi dal sito | <https://lfenderico26.github.io/antimo-demo/videos/antimo-demo-01-sito-web.mp4> |
+| `antimo-demo-02-app-cliente.mp4` | 26 s | App cliente: nuova prenotazione, spostamento e richiesta inviata al salone | <https://lfenderico26.github.io/antimo-demo/videos/antimo-demo-02-app-cliente.mp4> |
+| `antimo-demo-03-dashboard.mp4` | 18 s | Dashboard: agenda, approvazione di spostamento e disdetta, ferie | <https://lfenderico26.github.io/antimo-demo/videos/antimo-demo-03-dashboard.mp4> |
+
 ### Pubblicare / aggiornare la demo
 
 ```bash
