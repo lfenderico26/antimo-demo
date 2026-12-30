@@ -266,6 +266,19 @@
   }
 
   /* ---------- Render & eventi ---------- */
+  function revealCard(key) {
+    const el = document.getElementById('appScreen'); if (!el) return;
+    const card = el.querySelector(`[data-res-key="${key}"]`);
+    const body = el.querySelector('.ap-body');
+    if (!card || !body) return;
+    requestAnimationFrame(() => {
+      const bottom = card.offsetTop + card.offsetHeight;
+      if (bottom > body.scrollTop + body.clientHeight || card.offsetTop < body.scrollTop) {
+        body.scrollTop = Math.max(0, Math.min(card.offsetTop - 8, bottom - body.clientHeight + 12));
+      }
+    });
+  }
+
   function renderApp() {
     const el = document.getElementById('appScreen'); if (!el) return;
     let html;
@@ -273,6 +286,21 @@
     else if (app.screen === 'reservations') html = renderReservations();
     else html = renderHome();
     el.innerHTML = html;
+    if (app.screen === 'reservations' && app.panel) {
+      const card = el.querySelector(`[data-res-key="${app.panel.key}"]`);
+      const panel = card && card.querySelector('.ap-confirm-box, .ap-card-open');
+      if (card && panel) {
+        requestAnimationFrame(() => {
+          const body = el.querySelector('.ap-body');
+          if (!body) return;
+          const top = card.offsetTop - 8;
+          const panelBottom = card.offsetTop + card.offsetHeight;
+          if (top < body.scrollTop || panelBottom > body.scrollTop + body.clientHeight) {
+            body.scrollTop = Math.max(0, Math.min(top, panelBottom - body.clientHeight + 12));
+          }
+        });
+      }
+    }
   }
 
   function handleClick(e) {
@@ -334,11 +362,13 @@
       const b = findBooking(target.dataset.key); const p = app.panel; if (!b || !p || !p.slot) return;
       createAppRequest(b, 'move', { dayId: p.dayId, slot: p.slot });
       app.panel = null; renderApp(); A.emit();
+      revealCard(b.key);
       A.toast('Richiesta di spostamento inviata al salone');
     } else if (act === 'send-cancel') {
       const b = findBooking(target.dataset.key); if (!b) return;
       createAppRequest(b, 'cancel');
       app.panel = null; renderApp(); A.emit();
+      revealCard(b.key);
       A.toast('Richiesta di disdetta inviata al salone');
     }
   }

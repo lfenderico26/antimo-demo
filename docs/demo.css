@@ -391,6 +391,23 @@ button { font-family: inherit; }
 .ap-confirm-box .ap-res-btn.cancel { background: rgba(243,237,227,.12); }
 .ap-confirm-box .ap-res-btn.move { background: var(--accent); color: #fff8f3; }
 .ap-confirm-box .ap-res-btn.move:hover { background: #c34c21; }
+
+/* Pannelli Sposta / Disdici sulle schede chiare (non-primary) */
+.ap-res-card:not(.primary) .ap-confirm-box { background: #f7f2ea; border: 1px solid #e7dfd4; }
+.ap-res-card:not(.primary) .ap-confirm-box p { color: var(--ink-soft); }
+.ap-res-card:not(.primary) .ap-confirm-box .ap-res-btn.cancel { background: #fffdfa; border: 1px solid var(--line); color: var(--ink-soft); }
+.ap-res-card:not(.primary) .ap-confirm-box .ap-res-btn.move { background: var(--accent-strong); color: #fff8f3; }
+.ap-res-card:not(.primary) .ap-card-open { border-top-color: #e7dfd4; }
+.ap-res-card:not(.primary) .ap-card-open .ap-group-label { color: var(--muted); }
+.ap-res-card:not(.primary) .ap-card-open .ap-day { background: #f7f2ea; border-color: #e7dfd4; color: var(--ink); }
+.ap-res-card:not(.primary) .ap-card-open .ap-day span { color: var(--muted); }
+.ap-res-card:not(.primary) .ap-card-open .ap-day.sel { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.ap-res-card:not(.primary) .ap-card-open .ap-day.sel span { color: rgba(243,237,227,.65); }
+.ap-res-card:not(.primary) .ap-card-open .ap-slot { background: #f7f2ea; border-color: #e7dfd4; color: var(--ink); }
+.ap-res-card:not(.primary) .ap-card-open .ap-slot.sel { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff8f3; }
+.ap-res-card:not(.primary) .ap-card-open .ap-res-btn.cancel { background: #f3ede4; color: var(--ink-soft); }
+.ap-res-card:not(.primary) .ap-card-open .ap-res-btn.move { background: var(--ink); color: var(--cream); }
+.ap-res-card:not(.primary) .ap-card-open .ap-res-btn.move:disabled { opacity: .35; }
 .ap-empty { font-size: 11px; color: var(--muted); font-weight: 600; padding: 4px 2px 8px; }
 /* ============ Dashboard titolare ============ */
 .dash { display: grid; grid-template-columns: 214px minmax(0, 1fr); min-height: 900px; border-radius: 26px; overflow: hidden; background: #f3eee6; border: 1px solid rgba(23,19,15,.07); box-shadow: 0 40px 80px -38px rgba(23,19,15,.42), 0 18px 34px -24px rgba(23,19,15,.2); margin-bottom: 30px; color: var(--ink); }
