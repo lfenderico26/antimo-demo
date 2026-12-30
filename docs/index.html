@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#17130f">
   <title>Antimo Barberia — Demo interattiva</title>
-  <meta name="description" content="Demo interattiva della proposta Antimo Barberia: sito web, app cliente e dashboard del titolare. Prova a prenotare, spostare un appuntamento e approvare una richiesta.">
+  <meta name="description" content="Demo interattiva Antimo Barberia: sito web, app cliente e dashboard del titolare. Prova a prenotare, spostare un appuntamento e approvare una richiesta.">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="demo.css">
 </head>
@@ -50,21 +50,19 @@
 <!-- ============ TOPBAR ============ -->
 <header class="topbar">
   <div class="topbar-in">
-    <a href="#panoramica" class="brand" data-nav="panoramica" aria-label="Antimo Barberia — Panoramica">
+    <a href="#sito" class="brand" data-nav="sito" aria-label="Antimo Barberia">
       <span class="brand-mark">a</span>
       <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
     </a>
 
     <nav class="mainnav" aria-label="Sezioni della demo">
-      <a href="#panoramica" data-nav="panoramica" class="on">Panoramica</a>
-      <a href="#sito" data-nav="sito">Sito web</a>
+      <a href="#sito" data-nav="sito" class="on">Sito web</a>
       <a href="#app" data-nav="app">App cliente</a>
       <a href="#dashboard" data-nav="dashboard">Dashboard</a>
     </nav>
 
     <div class="top-right">
-      <span class="top-demo"><i></i> Demo interattiva</span>
-      <button class="btn btn-sm btn-primary top-book" data-book="" data-book-mode="site">Prenota <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+      <span class="top-demo"><i></i> Demo · dati di esempio</span>
     </div>
   </div>
 </header>
@@ -72,134 +70,17 @@
 <main id="main">
 
   <!-- ==================================================== -->
-  <!-- =================== PANORAMICA ===================== -->
-  <!-- ==================================================== -->
-  <section class="view" id="view-panoramica">
-    <div class="wrap">
-      <div class="pano-hero">
-        <div class="pano-copy">
-          <span class="kicker"><span class="stripe"></span> Proposta di prodotto · Demo interattiva</span>
-          <h1>Il tuo salone,<br><em>a portata di tocco.</em></h1>
-          <p class="lede">Sito web, app cliente e dashboard del titolare in un unico ecosistema. <strong>Questa è una demo vera:</strong> prenota, sposta un appuntamento, approva una richiesta e guarda l’agenda aggiornarsi.</p>
-          <div class="pano-actions">
-            <a class="btn btn-primary btn-lg" href="#app" data-nav="app">Prova l’app cliente <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-            <a class="btn btn-ghost btn-lg" href="#dashboard" data-nav="dashboard">Apri la dashboard</a>
-          </div>
-          <ul class="pano-points">
-            <li><svg class="ic"><use href="#i-check"/></svg> Prenotazione online 24/7</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> Promemoria WhatsApp e push</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> Agenda sempre in ordine</li>
-          </ul>
-        </div>
-
-        <div class="pano-visual">
-          <div class="pano-photo"><img src="assets/images/hero.jpg" alt="Cliente in poltrona durante una rasatura"></div>
-          <button class="pano-phone" data-nav="app" aria-label="Apri l’app cliente">
-            <div class="phone phone-mini">
-              <div class="phone-screen"><img src="assets/exports/app-home.png" alt="Schermata Home dell’app cliente Antimo"></div>
-            </div>
-          </button>
-          <div class="float-card fc-a">
-            <span class="fc-ic green"><svg class="ic"><use href="#i-calendar-check"/></svg></span>
-            <div><small>Prenotazione confermata</small><strong>Gio 21 · ore 16:30</strong><span>Marco · Taglio + barba</span></div>
-          </div>
-          <div class="float-card fc-b">
-            <span class="fc-ic wa"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg></span>
-            <div><small>Promemoria automatico</small><strong>“Ci vediamo domani alle 16:30!”</strong><span>Inviato su WhatsApp</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pano-products">
-        <div class="sec-mini-head">
-          <div>
-            <span class="kicker"><span class="stripe"></span> Cosa comprende</span>
-            <h2>Tre prodotti, <em>un unico flusso.</em></h2>
-          </div>
-          <p>Tutto quello che serve al salone, collegato: quello che il cliente prenota arriva direttamente nella tua agenda.</p>
-        </div>
-
-        <div class="prod-grid">
-          <article class="prod-card">
-            <div class="prod-top"><span class="prod-num">01</span><span class="prod-ic"><svg class="ic"><use href="#i-calendar-check"/></svg></span></div>
-            <h3>Sito web</h3>
-            <p>La vetrina del salone che diventa il canale di prenotazione principale: servizi, prezzi e orari sempre aggiornati.</p>
-            <ul>
-              <li>Prenotazione online in 4 passaggi</li>
-              <li>Pulsante WhatsApp con risposta automatica</li>
-              <li>Link personale per spostare o disdire</li>
-            </ul>
-            <a class="prod-link" href="#sito" data-nav="sito">Apri il sito <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-          </article>
-
-          <article class="prod-card feat">
-            <div class="prod-top"><span class="prod-num">02</span><span class="prod-ic"><svg class="ic"><use href="#i-sparkles"/></svg></span></div>
-            <h3>App cliente</h3>
-            <p>Gratuita per i clienti abituali: prenota in due tocchi, gestisce i suoi appuntamenti e riceve notifiche push.</p>
-            <ul>
-              <li>Prossimo appuntamento sempre in evidenza</li>
-              <li>Spostamento e disdetta in autonomia</li>
-              <li>Promemoria push automatici</li>
-            </ul>
-            <a class="prod-link" href="#app" data-nav="app">Prova l’app <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-          </article>
-
-          <article class="prod-card">
-            <div class="prod-top"><span class="prod-num">03</span><span class="prod-ic"><svg class="ic"><use href="#i-sliders"/></svg></span></div>
-            <h3>Dashboard titolare</h3>
-            <p>Il controllo completo del salone: agenda per barbiere, richieste da approvare, ferie, orari e servizi.</p>
-            <ul>
-              <li>Agenda a colonne per barbiere</li>
-              <li>Richieste di spostamento e disdetta da approvare</li>
-              <li>Ferie, chiusure e disponibilità in un clic</li>
-            </ul>
-            <a class="prod-link" href="#dashboard" data-nav="dashboard">Apri la dashboard <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <section class="pano-steps">
-      <div class="wrap">
-        <div class="steps-head">
-          <span class="kicker light"><span class="stripe"></span> Come funziona</span>
-          <h2>Dal primo tocco alla poltrona,<br><em>senza telefonate.</em></h2>
-        </div>
-        <div class="steps-grid">
-          <div class="step-item"><span class="step-n">01</span><h3>Il cliente prenota</h3><p>Dall’app, dal sito o scrivendo su WhatsApp. Sceglie servizio, barbiere e l’orario davvero libero.</p></div>
-          <div class="step-item"><span class="step-n">02</span><h3>Riceve conferma</h3><p>Conferma immediata e promemoria automatico: notifica push sull’app, messaggio WhatsApp dal sito.</p></div>
-          <div class="step-item"><span class="step-n">03</span><h3>Cambia o disdice</h3><p>Sposta o annulla in autonomia. La richiesta arriva a te, che decidi in un tocco.</p></div>
-          <div class="step-item"><span class="step-n">04</span><h3>Tu approvi</h3><p>Nella pagina Richieste accetti o rifiuti: l’agenda si aggiorna e il cliente viene avvisato.</p></div>
-        </div>
-        <div class="steps-cta">
-          <p><strong>Vuoi provarlo adesso?</strong> Inizia dal sito, poi passa dall’app e finisci in dashboard: è tutto collegato.</p>
-          <a class="btn btn-light" href="#sito" data-nav="sito">Inizia dal sito <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-        </div>
-      </div>
-    </section>
-  </section>
-
-  <!-- ==================================================== -->
   <!-- ===================== SITO ========================= -->
   <!-- ==================================================== -->
   <section class="view" id="view-sito">
     <div class="wrap">
-      <div class="view-intro">
-        <div>
-          <span class="kicker"><span class="stripe"></span> 01 · Sito web</span>
-          <h2>Il sito che <em>prenota per te.</em></h2>
-        </div>
-        <p>Provalo come farebbe un cliente: scegli un servizio e completa la prenotazione. In fondo trovi anche il messaggio WhatsApp automatico.</p>
+      <div class="view-hint">
+        <span class="vh-label"><span class="stripe"></span> Sito web</span>
+        <span class="vh-text">La pagina che vede il cliente. Prova a prenotare un appuntamento.</span>
       </div>
+    </div>
 
-      <div class="site-frame">
-        <div class="browser-bar">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="url"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg> antimo.it</span>
-          <span class="browser-tag">Demo interattiva</span>
-        </div>
-
-        <div class="site-body">
+    <div class="site-body">
           <header class="site-nav">
             <a href="#sito" class="brand" data-nav="sito" aria-label="Antimo Barberia">
               <span class="brand-mark">a</span>
@@ -212,7 +93,6 @@
               <a href="#sito-contatti" data-scroll="sito-contatti">Dove siamo</a>
             </nav>
             <div class="site-nav-actions">
-              <button class="link-quiet" data-book="" data-book-mode="site">Accedi</button>
               <button class="btn btn-sm btn-primary" data-book="" data-book-mode="site">Prenota</button>
             </div>
           </header>
@@ -332,8 +212,6 @@
             <p>Via Tortona 14, Milano · <span>Dati e contenuti di esempio</span></p>
             <p>© 2027 Antimo Barberia</p>
           </footer>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -342,29 +220,21 @@
   <!-- ==================================================== -->
   <section class="view" id="view-app">
     <div class="wrap">
-      <div class="view-intro">
-        <div>
-          <span class="kicker"><span class="stripe"></span> 02 · App cliente</span>
-          <h2>Il salone, <em>in tasca.</em></h2>
-        </div>
-        <p>Prova l’app come un cliente: prenota un nuovo servizio oppure sposta la tua prenotazione. La richiesta comparirà nella dashboard.</p>
+      <div class="view-hint">
+        <span class="vh-label"><span class="stripe"></span> App cliente</span>
+        <span class="vh-text">Il telefono del cliente. Prova a prenotare, spostare o disdire un appuntamento.</span>
       </div>
 
       <div class="app-stage">
         <aside class="app-side">
           <div class="side-card">
-            <span class="kicker"><span class="stripe"></span> Prova tu</span>
-            <h3>Tre cose da provare</h3>
+            <h3>Cosa provare</h3>
             <ol class="try-list">
-              <li><span>1</span><div><strong>Prenota un nuovo servizio</strong><p>Tocca “Prenota” e scegli servizio, barbiere e orario.</p></div></li>
-              <li><span>2</span><div><strong>Sposta il tuo appuntamento</strong><p>Da “Prenotazioni” scegli “Sposta” e invia la richiesta al salone.</p></div></li>
-              <li><span>3</span><div><strong>Guarda la dashboard</strong><p>La richiesta appare tra quelle da approvare, con il badge aggiornato.</p></div></li>
+              <li><span>1</span><div><strong>Prenota un servizio</strong><p>Tocca “Prenota” e scegli servizio, barbiere e orario.</p></div></li>
+              <li><span>2</span><div><strong>Sposta o disdici</strong><p>Da “Prenotazioni” invia la richiesta al salone.</p></div></li>
+              <li><span>3</span><div><strong>Approva in dashboard</strong><p>La richiesta compare tra quelle da gestire.</p></div></li>
             </ol>
             <a class="btn btn-ink btn-sm btn-full" href="#dashboard" data-nav="dashboard">Vai alla dashboard <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-          </div>
-          <div class="side-note">
-            <span class="fc-ic wa"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg></span>
-            <p><strong>App gratuita per i clienti.</strong> Chi prenota dal sito riceve gli aggiornamenti su WhatsApp; chi usa l’app li riceve come notifiche push.</p>
           </div>
         </aside>
 
@@ -384,12 +254,9 @@
   <!-- ==================================================== -->
   <section class="view" id="view-dashboard">
     <div class="wrap">
-      <div class="view-intro">
-        <div>
-          <span class="kicker"><span class="stripe"></span> 03 · Dashboard titolare</span>
-          <h2>Il salone sotto controllo,<br><em>in un colpo d’occhio.</em></h2>
-        </div>
-        <p>Prova le azioni vere: approva o rifiuta una richiesta, cambia giorno, aggiungi una prenotazione o aggiorna le ferie.</p>
+      <div class="view-hint">
+        <span class="vh-label"><span class="stripe"></span> Dashboard titolare</span>
+        <span class="vh-text">Il pannello del titolare. Approva le richieste e guarda l’agenda aggiornarsi.</span>
       </div>
 
       <div class="dash" id="dash">
@@ -404,19 +271,18 @@
           <div class="side-group">
             <span class="side-label">Gestione</span>
             <nav class="side-nav" aria-label="Dashboard">
-              <a class="side-link" href="#dashboard" data-nav="panoramica"><svg class="ic"><use href="#i-grid"/></svg> Panoramica</a>
-              <a class="side-link active" href="#dashboard"><svg class="ic"><use href="#i-calendar"/></svg> Agenda</a>
-              <a class="side-link" href="#dashRequests"><svg class="ic"><use href="#i-bell"/></svg> Richieste <span class="side-badge" id="sideBadge">3</span></a>
-              <a class="side-link" href="#dashAvail"><svg class="ic"><use href="#i-umbrella"/></svg> Ferie e orari</a>
-              <a class="side-link" href="#view-dashboard"><svg class="ic"><use href="#i-scissors"/></svg> Servizi e prezzi</a>
-              <a class="side-link" href="#view-dashboard"><svg class="ic"><use href="#i-users"/></svg> Clienti</a>
+              <a class="side-link active" href="#dashboard" data-scroll="dash"><svg class="ic"><use href="#i-calendar"/></svg> Agenda</a>
+              <a class="side-link" href="#dashboard" data-scroll="dashRequests"><svg class="ic"><use href="#i-bell"/></svg> Richieste <span class="side-badge" id="sideBadge">3</span></a>
+              <a class="side-link" href="#dashboard" data-scroll="dashAvail"><svg class="ic"><use href="#i-umbrella"/></svg> Ferie e orari</a>
+              <a class="side-link" href="#dashboard"><svg class="ic"><use href="#i-scissors"/></svg> Servizi e prezzi</a>
+              <a class="side-link" href="#dashboard"><svg class="ic"><use href="#i-users"/></svg> Clienti</a>
             </nav>
           </div>
           <div class="side-group">
             <span class="side-label">Il salone</span>
             <nav class="side-nav">
-              <a class="side-link" href="#view-dashboard"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp <span class="side-dot"></span></a>
-              <a class="side-link" href="#view-dashboard"><svg class="ic"><use href="#i-sliders"/></svg> Impostazioni</a>
+              <a class="side-link" href="#dashboard"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp <span class="side-dot"></span></a>
+              <a class="side-link" href="#dashboard"><svg class="ic"><use href="#i-sliders"/></svg> Impostazioni</a>
             </nav>
           </div>
           <div class="side-spacer"></div>
@@ -565,25 +431,18 @@
 <!-- ============ FOOTER ============ -->
 <footer class="demo-footer">
   <div class="wrap demo-footer-in">
-    <div class="footer-brand">
-      <div class="brand">
-        <span class="brand-mark">a</span>
-        <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
-      </div>
-      <p>Mockup dimostrativo · dati e contenuti di esempio · fotografie Unsplash</p>
-    </div>
+    <p>Demo interattiva <span>·</span> dati e contenuti di esempio</p>
     <div class="footer-actions">
-      <a class="btn btn-soft btn-sm" href="assets/Antimo-Mockup.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg> Scarica presentazione PDF</a>
-      <button class="btn btn-soft btn-sm" id="resetDemo" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Ricomincia demo</button>
+      <a href="assets/Antimo-Mockup.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg> Presentazione PDF</a>
+      <button id="resetDemo" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Ricomincia demo</button>
     </div>
   </div>
 </footer>
 
 <!-- ============ MOBILE NAV ============ -->
 <nav class="mobilenav" aria-label="Navigazione demo">
-  <a href="#panoramica" data-nav="panoramica" class="on"><svg class="ic"><use href="#i-grid"/></svg><span>Panoramica</span></a>
-  <a href="#sito" data-nav="sito"><svg class="ic"><use href="#i-calendar-check"/></svg><span>Sito</span></a>
-  <a href="#app" data-nav="app"><svg class="ic"><use href="#i-sparkles"/></svg><span>App</span></a>
+  <a href="#sito" data-nav="sito" class="on"><svg class="ic"><use href="#i-home"/></svg><span>Sito web</span></a>
+  <a href="#app" data-nav="app"><svg class="ic"><use href="#i-sparkles"/></svg><span>App cliente</span></a>
   <a href="#dashboard" data-nav="dashboard"><svg class="ic"><use href="#i-sliders"/></svg><span>Dashboard</span></a>
 </nav>
 

@@ -6,12 +6,11 @@ Mockup ad alta fedeltà per una nuova barberia: sito web, app cliente e dashboar
 
 **Link da inviare al cliente: <https://lfenderico26.github.io/antimo-demo/>**
 
-Single-page app statica e responsive (PC e telefono) pubblicata con GitHub Pages dalla cartella `docs/` del repo pubblico `lfenderico26/antimo-demo`:
+Single-page app statica e responsive (PC e telefono) pubblicata con GitHub Pages dalla cartella `docs/` del repo pubblico `lfenderico26/antimo-demo`. All’apertura si entra direttamente nel **sito web**; tre tab in alto (o in basso su telefono) permettono di passare da una parte all’altra:
 
 | Sezione | Cosa si può provare |
 | --- | --- |
-| `#panoramica` | Hero con telefono e foto, prodotti cliccabili, flusso in 4 passi |
-| `#sito` | Landing completa con prenotazione in 4 step (servizio → barbiere → giorno/ora → conferma), download `.ics`, bottoni WhatsApp |
+| `#sito` (predefinita) | Landing completa a tutta pagina con prenotazione in 4 step (servizio → barbiere → giorno/ora → conferma), download `.ics`, bottoni WhatsApp |
 | `#app` | Telefono interattivo: nuova prenotazione, sposta o disdici; le richieste arrivano in dashboard |
 | `#dashboard` | Agenda per barbiere con selettore giorni, KPI dinamici, Approva/Rifiuta richieste, ferie, nuova prenotazione |
 

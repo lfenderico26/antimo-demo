@@ -208,9 +208,9 @@
   }
 
   /* ---------- View routing ---------- */
-  const VIEWS = ['panoramica', 'sito', 'app', 'dashboard'];
+  const VIEWS = ['sito', 'app', 'dashboard'];
   function showView(name, opts = {}) {
-    if (!VIEWS.includes(name)) name = 'panoramica';
+    if (!VIEWS.includes(name)) name = 'sito';
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name));
     if (!opts.fromHash) {
@@ -635,7 +635,7 @@
 
     // initial route
     const initial = location.hash.replace('#', '');
-    showView(VIEWS.includes(initial) ? initial : 'panoramica', { fromHash: true, instant: true, noScroll: true });
+    showView(VIEWS.includes(initial) ? initial : 'sito', { fromHash: true, instant: true, noScroll: true });
     renderDashboard();
     document.addEventListener('antimo:change', renderDashboard);
   }
