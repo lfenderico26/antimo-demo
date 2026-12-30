@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antimo — Panoramica proposta</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    html, body { width: 1600px; height: 1000px; overflow: hidden; }
+    body { background: #e9e1d4; }
+    .overview { width: 1600px; height: 1000px; display: grid; grid-template-columns: 390px minmax(0, 1fr); overflow: hidden; }
+
+    .rail { position: relative; overflow: hidden; background: var(--ink); color: var(--cream); padding: 46px 40px 34px; display: flex; flex-direction: column; z-index: 10; }
+    .rail::after { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(243,237,227,.06); left: -210px; bottom: -80px; pointer-events: none; }
+    .rail .brand { position: relative; z-index: 2; }
+    .rail .brand-mark { width: 40px; height: 40px; font-size: 28px; }
+    .rail .brand-name { font-size: 31px; }
+    .rail .brand-sub { color: rgba(243,237,227,.55); }
+    .rail .stripe { background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px); }
+    .rail-main { position: relative; z-index: 2; margin-top: 74px; }
+    .rail-kicker { display: flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: rgba(243,237,227,.6); }
+    .rail h1 { font-family: var(--serif); font-weight: 400; font-size: 57px; line-height: .9; letter-spacing: -.028em; margin: 22px 0 22px; }
+    .rail h1 em { font-weight: 400; color: #e98964; }
+    .rail-main p { max-width: 288px; font-size: 14.5px; line-height: 1.66; font-weight: 500; color: rgba(243,237,227,.66); }
+
+    .rail-list { position: relative; z-index: 2; margin-top: auto; display: flex; flex-direction: column; }
+    .rail-item { display: flex; align-items: baseline; gap: 13px; padding: 11px 0; border-top: 1px solid rgba(243,237,227,.14); }
+    .rail-item .n { width: 22px; flex: none; font-size: 10.5px; font-weight: 800; color: #e98964; letter-spacing: .04em; }
+    .rail-item strong { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; }
+    .rail-item span.d { display: block; font-size: 11px; line-height: 1.4; font-weight: 500; color: rgba(243,237,227,.5); margin-top: 2px; }
+    .rail-note { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 17px; height: 28px; padding: 0 11px; border: 1px solid rgba(243,237,227,.2); border-radius: 99px; font-size: 10px; font-weight: 700; color: rgba(243,237,227,.68); letter-spacing: .01em; }
+    .rail-note i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+    .stage { position: relative; overflow: hidden; background: radial-gradient(700px 500px at 70% 15%, rgba(255,255,255,.4), transparent 70%), #eae2d5; }
+    .stage::before { content: ''; position: absolute; width: 760px; height: 760px; border-radius: 50%; border: 1px solid rgba(23,19,15,.085); right: -290px; top: -330px; }
+    .stage::after { content: ''; position: absolute; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(closest-side, rgba(215,90,43,.2), rgba(215,90,43,0) 76%); right: -180px; top: -90px; pointer-events: none; }
+
+    .browser { position: absolute; background: #14110e; border-radius: 17px; box-shadow: 0 44px 74px -24px rgba(23,19,15,.5), 0 16px 28px -12px rgba(23,19,15,.22); }
+    .b-bar { height: 30px; display: flex; align-items: center; gap: 5px; padding: 0 12px; position: relative; }
+    .b-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(243,237,227,.25); }
+    .b-dot:first-child { background: var(--accent); }
+    .b-url { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); height: 18px; padding: 0 13px; border-radius: 99px; background: rgba(243,237,227,.09); color: rgba(243,237,227,.62); display: flex; align-items: center; gap: 4px; font-size: 8.5px; font-weight: 600; letter-spacing: .015em; white-space: nowrap; }
+    .b-url svg { width: 8px; height: 8px; }
+    .b-body { margin: 0 8px 8px; border-radius: 9px; overflow: hidden; background: #f3ede3; }
+    .b-body img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+    .b-landing { width: 684px; left: 26px; top: 62px; transform: rotate(-1.3deg); z-index: 2; }
+    .b-landing .b-body { height: 388px; }
+    .b-dash { width: 762px; left: 250px; top: 462px; transform: rotate(1deg); z-index: 3; }
+    .b-dash .b-body { height: 464px; }
+
+    .phone { position: absolute; left: 652px; top: 150px; width: 222px; padding: 9px; border-radius: 35px; background: #14110e; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.13), 0 2px 3px rgba(255,255,255,.26), 0 44px 64px -20px rgba(23,19,15,.56), 0 18px 28px -12px rgba(23,19,15,.28); transform: rotate(4.2deg); z-index: 6; }
+    .phone::after { content: ''; position: absolute; right: -2px; top: 92px; width: 3px; height: 42px; border-radius: 2px; background: #14110e; }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 26px; }
+
+    .tag { position: absolute; z-index: 8; display: inline-flex; align-items: center; gap: 7px; height: 29px; padding: 0 12px 0 9px; border-radius: 99px; background: rgba(255,253,249,.96); border: 1px solid rgba(23,19,15,.11); box-shadow: 0 8px 18px -8px rgba(23,19,15,.25); font-size: 10.5px; font-weight: 800; letter-spacing: -.005em; white-space: nowrap; }
+    .tag b { display: inline-grid; place-items: center; height: 18px; padding: 0 6px; border-radius: 99px; background: var(--ink); color: var(--cream); font-size: 8.5px; font-weight: 800; letter-spacing: .03em; }
+    .tag.web { left: 46px; top: 24px; }
+    .tag.app { left: 896px; top: 158px; transform: rotate(-2deg); }
+    .tag.app b { background: var(--accent-strong); }
+    .tag.dash { left: 1028px; top: 430px; transform: rotate(-1deg); }
+
+    .stage-note { position: absolute; right: 22px; bottom: 17px; z-index: 7; font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(23,19,15,.42); }
+    .swoosh { position: absolute; z-index: 1; width: 120px; height: 120px; right: 40px; top: 250px; border-radius: 50%; border: 1px dashed rgba(23,19,15,.16); }
+  </style>
+</head>
+<body>
+  <div class="overview">
+    <aside class="rail">
+      <div class="brand">
+        <span class="brand-mark">a</span>
+        <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
+      </div>
+      <div class="rail-main">
+        <div class="rail-kicker"><span class="stripe"></span> Proposta di prodotto</div>
+        <h1>Tutto<br>il salone,<br><em>ovunque vuoi.</em></h1>
+        <p>Un unico ecosistema per prenotare, gestire e fidelizzare: sito web, app cliente e dashboard titolare lavorano insieme.</p>
+      </div>
+      <div class="rail-list">
+        <div class="rail-item">
+          <span class="n">01</span>
+          <div><strong>Sito web</strong><span class="d">Prenotazione online, WhatsApp e link di gestione</span></div>
+        </div>
+        <div class="rail-item">
+          <span class="n">02</span>
+          <div><strong>App cliente</strong><span class="d">Prenota, sposta e disdici dal telefono</span></div>
+        </div>
+        <div class="rail-item">
+          <span class="n">03</span>
+          <div><strong>Dashboard titolare</strong><span class="d">Agenda, richieste, ferie e disponibilità</span></div>
+        </div>
+      </div>
+      <div class="rail-note"><i></i> Mockup dimostrativo · dati di esempio</div>
+    </aside>
+
+    <main class="stage">
+      <!-- Landing browser -->
+      <div class="browser b-landing">
+        <div class="b-bar">
+          <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+          <div class="b-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg> antimo.it</div>
+        </div>
+        <div class="b-body"><img src="../mockups/01-landing-hero.png" alt="Landing page Antimo"></div>
+      </div>
+
+      <!-- Phone app -->
+      <div class="phone">
+        <img src="../assets/exports/app-home.png" alt="App cliente Antimo">
+      </div>
+
+      <!-- Dashboard browser -->
+      <div class="browser b-dash">
+        <div class="b-bar">
+          <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+          <div class="b-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg> gestione.antimo.it/agenda</div>
+        </div>
+        <div class="b-body"><img src="../mockups/04-dashboard.png" alt="Dashboard titolare Antimo"></div>
+      </div>
+
+      <!-- Labels -->
+      <div class="tag web"><b>01</b> Sito web</div>
+      <div class="tag app"><b>02</b> App cliente</div>
+      <div class="tag dash"><b>03</b> Dashboard titolare</div>
+
+      <div class="swoosh"></div>
+      <div class="stage-note">Antimo Barberia · anteprima proposta</div>
+    </main>
+  </div>
+</body>
+</html>

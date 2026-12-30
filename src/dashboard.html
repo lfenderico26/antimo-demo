@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antimo — Dashboard titolare</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    html, body { width: 1600px; height: 1000px; overflow: hidden; background: #f3eee6; }
+    .app { width: 1600px; height: 1000px; display: grid; grid-template-columns: 244px minmax(0, 1fr); overflow: hidden; }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar { position: relative; overflow: hidden; background: var(--ink); color: var(--cream); padding: 24px 16px 18px; display: flex; flex-direction: column; }
+    .sidebar::after { content: ''; position: absolute; width: 330px; height: 330px; border-radius: 50%; border: 1px solid rgba(243,237,227,.055); left: -170px; top: 320px; pointer-events: none; }
+    .side-brand { padding: 0 8px; margin-bottom: 32px; position: relative; z-index: 2; }
+    .side-brand .brand-mark { width: 38px; height: 38px; font-size: 27px; }
+    .side-brand .brand-name { font-size: 29px; }
+    .side-brand .brand-sub { color: rgba(243,237,227,.55); }
+    .side-brand .stripe { background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px); }
+    .side-group { position: relative; z-index: 2; margin-bottom: 24px; }
+    .side-label { display: block; padding: 0 12px; margin-bottom: 9px; font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,237,227,.38); }
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+    .side-link { position: relative; height: 41px; padding: 0 11px; border-radius: 11px; display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 600; letter-spacing: -.005em; color: rgba(243,237,227,.64); }
+    .side-link .ic { width: 18px; height: 18px; opacity: .9; }
+    .side-link.active { background: rgba(243,237,227,.1); color: var(--cream); font-weight: 700; }
+    .side-link.active::before { content: ''; position: absolute; left: -16px; top: 11px; bottom: 11px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+    .side-badge { margin-left: auto; min-width: 21px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: #fff8f2; display: grid; place-items: center; font-size: 10px; font-weight: 800; }
+    .side-dot { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: #77c79b; box-shadow: 0 0 0 3px rgba(119,199,155,.12); }
+    .side-spacer { flex: 1; }
+    .side-ferie { position: relative; z-index: 2; border-radius: 15px; background: rgba(243,237,227,.055); border: 1px solid rgba(243,237,227,.1); padding: 12px 13px 13px; margin-bottom: 13px; }
+    .side-ferie small { display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: #e9a181; }
+    .side-ferie small .ic { width: 13px; height: 13px; }
+    .side-ferie strong { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; margin-top: 7px; }
+    .side-ferie span { display: block; font-size: 10.5px; font-weight: 500; color: rgba(243,237,227,.52); margin-top: 2px; }
+    .side-user { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 13px 4px 0; border-top: 1px solid rgba(243,237,227,.12); }
+    .side-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff8f2; display: grid; place-items: center; font-family: var(--serif); font-size: 22px; line-height: 1; padding-bottom: 3px; flex: none; }
+    .side-user strong { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; }
+    .side-user span { display: block; font-size: 10.5px; font-weight: 500; color: rgba(243,237,227,.5); margin-top: 1px; }
+
+    /* ---------- Main / top bar ---------- */
+    .main { min-width: 0; height: 1000px; display: flex; flex-direction: column; background: radial-gradient(900px 460px at 78% -8%, #fcf9f4 0%, rgba(252,249,244,0) 70%), #f3eee6; }
+    .topbar { height: 64px; flex: none; padding: 0 30px; border-bottom: 1px solid #e5ddd1; display: flex; align-items: center; justify-content: space-between; background: rgba(251,248,243,.55); }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-crumb { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .top-crumb b { color: var(--ink); font-weight: 700; }
+    .top-crumb .ic { width: 12px; height: 12px; }
+    .top-status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 99px; background: #e3eee5; color: var(--green); font-size: 10.5px; font-weight: 800; letter-spacing: .01em; }
+    .top-status i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .top-right { display: flex; align-items: center; gap: 9px; }
+    .search { width: 228px; height: 38px; padding: 0 11px; border-radius: 11px; border: 1px solid #e1d8cc; background: rgba(255,253,250,.76); display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .search .ic { width: 15px; height: 15px; }
+    .top-icon { width: 38px; height: 38px; border-radius: 11px; border: 1px solid #e1d8cc; background: rgba(255,253,250,.76); display: grid; place-items: center; color: var(--ink-soft); position: relative; }
+    .top-icon .ic { width: 17px; height: 17px; }
+    .top-icon i { position: absolute; right: 9px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); border: 1.5px solid #fbf8f2; }
+    .top-new { height: 38px; padding: 0 15px 0 13px; border-radius: 11px; background: var(--ink); color: var(--cream); display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; }
+    .top-new .ic { width: 15px; height: 15px; stroke-width: 2.2; }
+
+    /* ---------- Page head ---------- */
+    .content { flex: 1; min-height: 0; padding: 20px 30px 24px; display: flex; flex-direction: column; }
+    .page-head { height: 52px; flex: none; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .page-head h1 { font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: .88; letter-spacing: -.026em; }
+    .page-head p { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .page-head p i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .date-nav { display: flex; align-items: center; gap: 6px; }
+    .nav-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e0d7cb; background: #fffdfa; display: grid; place-items: center; color: var(--ink-soft); }
+    .nav-btn .ic { width: 15px; height: 15px; }
+    .today-btn { height: 34px; padding: 0 13px; border-radius: 10px; border: 1px solid #e0d7cb; background: #fffdfa; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+    .date-range { padding: 0 8px 0 9px; font-size: 13px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+
+    /* ---------- KPI ---------- */
+    .kpi-row { height: 92px; flex: none; margin-bottom: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi { position: relative; background: #fffdfa; border: 1px solid #e7dfd4; border-radius: 18px; padding: 11px 14px 10px 16px; display: flex; align-items: flex-start; justify-content: space-between; box-shadow: 0 1px 2px rgba(23,19,15,.025); }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--ink-soft); letter-spacing: -.005em; line-height: 1.25; }
+    .kpi-value { display: flex; align-items: baseline; gap: 5px; font-family: var(--serif); font-weight: 400; font-size: 35px; line-height: 1; letter-spacing: -.02em; margin-top: 4px; }
+    .kpi-value small { font-family: var(--sans); font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .kpi-foot { margin-top: 2px; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .kpi-foot b { color: var(--ink-soft); font-weight: 700; }
+    .kpi-icon { width: 31px; height: 31px; border-radius: 10px; background: #f3ece3; color: var(--ink-soft); display: grid; place-items: center; flex: none; }
+    .kpi-icon .ic { width: 16px; height: 16px; }
+    .kpi.urgent { border-color: #edc9ba; background: linear-gradient(135deg, #fffaf6 0%, #fdf1ea 100%); }
+    .kpi.urgent .kpi-icon { background: var(--accent-soft); color: var(--accent-deep); }
+    .kpi.urgent .kpi-value { color: var(--accent-strong); }
+    .kpi.urgent .kpi-foot { color: var(--accent-deep); }
+
+    /* ---------- Grid cards ---------- */
+    .dash-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 486px; gap: 16px; }
+    .card { background: #fffdfa; border: 1px solid #e7dfd4; border-radius: 20px; box-shadow: 0 2px 5px rgba(23,19,15,.03), 0 16px 32px -24px rgba(23,19,15,.14); overflow: hidden; }
+    .card-head { height: 52px; flex: none; padding: 0 14px 0 18px; border-bottom: 1px solid #eee7dd; display: flex; align-items: center; justify-content: space-between; }
+    .ch-left { display: flex; align-items: center; gap: 9px; }
+    .ch-left h3 { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
+    .ch-count { height: 22px; padding: 0 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-deep); display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; }
+    .ch-link { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+    .ch-link .ic { width: 13px; height: 13px; }
+
+    /* ---------- Calendar ---------- */
+    .calendar-card { display: flex; flex-direction: column; }
+    .cal-head { height: 56px; flex: none; padding: 0 16px 0 18px; border-bottom: 1px solid #eee7dd; display: flex; align-items: center; justify-content: space-between; }
+    .cal-title { display: flex; align-items: baseline; gap: 9px; }
+    .cal-title strong { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+    .cal-title span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .view-toggle { display: flex; height: 30px; padding: 3px; border-radius: 10px; background: #f1ebe2; }
+    .view-toggle span { display: inline-flex; align-items: center; padding: 0 11px; border-radius: 8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .view-toggle span.on { background: #fffdfa; color: var(--ink); box-shadow: 0 1px 3px rgba(23,19,15,.12); }
+    .week-strip { height: 50px; flex: none; padding: 0 14px; border-bottom: 1px solid #eee7dd; display: flex; align-items: center; gap: 5px; }
+    .ws { flex: 1; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .ws span { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .ws b { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+    .ws.closed { opacity: .4; }
+    .ws.on { background: var(--ink); color: var(--cream); box-shadow: 0 8px 14px -8px rgba(23,19,15,.5); }
+    .ws.on span { color: rgba(243,237,227,.62); }
+    .timeline-head { height: 36px; flex: none; margin: 0 8px 0 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: center; }
+    .th { display: flex; align-items: center; gap: 7px; padding-left: 2px; }
+    .th img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) sepia(.18); flex: none; }
+    .th strong { display: block; font-size: 11.5px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+    .th span { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .timeline { flex: 1; min-height: 0; position: relative; }
+    .t-label { position: absolute; left: 4px; width: 38px; text-align: right; transform: translateY(-50%); font-size: 10px; font-weight: 600; color: #9b9185; letter-spacing: .01em; z-index: 2; }
+    .now-tag { position: absolute; left: 5px; width: 37px; text-align: right; transform: translateY(-50%); font-size: 9px; font-weight: 800; color: var(--accent-strong); z-index: 7; }
+    .cols { position: absolute; top: 10px; left: 52px; right: 8px; height: 540px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: repeating-linear-gradient(to bottom, #eae3d9 0, #eae3d9 1px, transparent 1px, transparent 54px); }
+    .cal-col { position: relative; height: 540px; }
+    .apt { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--t) * .9px + 1px); height: calc(var(--d) * .9px - 3px); border-radius: 9px; border-left: 3px solid; padding: 4px 7px 3px 8px; overflow: hidden; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(23,19,15,.035); }
+    .apt strong { display: block; font-size: 10.5px; font-weight: 800; line-height: 1.18; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .apt span { display: block; font-size: 9px; font-weight: 600; line-height: 1.25; color: #675d53; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .apt.marco { background: #f9e3d8; border-left-color: #d75a2b; }
+    .apt.luca { background: #e1eee4; border-left-color: #3d7c5c; }
+    .apt.davide { background: #e1ecf3; border-left-color: #3c7794; }
+    .apt.short { display: flex; align-items: center; gap: 4px; padding: 0 6px 0 7px; }
+    .apt.short strong { display: inline; font-size: 10px; }
+    .apt.short span { display: inline; font-size: 8.8px; margin-top: 0; }
+    .now-line { position: absolute; left: 46px; right: 8px; top: calc(10px + 41 * .9px); height: 1px; background: rgba(215,90,43,.8); z-index: 1; pointer-events: none; }
+    .now-line::before { content: ''; position: absolute; left: -3px; top: -2.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    /* ---------- Right column ---------- */
+    .right-col { min-width: 0; min-height: 0; display: grid; grid-template-rows: 436px minmax(0, 1fr); gap: 16px; }
+    .requests-card { display: flex; flex-direction: column; }
+    .req { flex: 1; min-height: 0; padding: 10px 15px 9px 16px; border-bottom: 1px solid #efe8df; display: flex; flex-direction: column; justify-content: center; }
+    .req:last-child { border-bottom: 0; }
+    .req-head { display: flex; align-items: center; gap: 9px; }
+    .req-avatar { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 800; flex: none; }
+    .req-avatar.warm { background: #f5dfd2; color: #914a2a; }
+    .req-avatar.green { background: #dfece3; color: #2f6b52; }
+    .req-avatar.blue { background: #dfeaf1; color: #315d73; }
+    .req-who { flex: 1; min-width: 0; }
+    .req-who strong { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -.012em; line-height: 1.2; }
+    .req-who span { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .req-type { height: 21px; padding: 0 8px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 9px; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; flex: none; }
+    .req-type.move { background: var(--blue-soft); color: var(--blue); }
+    .req-type.cancel { background: var(--red-soft); color: var(--red); }
+    .req-change { display: flex; align-items: center; gap: 6px; margin-top: 7px; height: 25px; }
+    .dchip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; background: #f3ede4; color: var(--ink-soft); font-size: 10.5px; font-weight: 700; letter-spacing: -.005em; white-space: nowrap; }
+    .dchip.new { background: var(--accent-wash); color: var(--accent-deep); }
+    .req-change > .ic { width: 13px; height: 13px; color: var(--muted); flex: none; }
+    .req-reason { font-size: 10.5px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .req-when { margin-left: auto; font-size: 9.5px; font-weight: 600; color: var(--muted); white-space: nowrap; padding-left: 4px; }
+    .req-actions { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+    .r-btn { height: 29px; padding: 0 11px; border-radius: 9px; display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; letter-spacing: -.005em; }
+    .r-btn .ic { width: 12px; height: 12px; stroke-width: 2.4; }
+    .r-btn.approve { background: var(--ink); color: var(--cream); }
+    .r-btn.decline { border: 1px solid #e3d9cc; background: #fffdfa; color: var(--ink-soft); }
+    .r-wa { width: 29px; height: 29px; border-radius: 9px; background: #e3efe5; color: var(--green); display: grid; place-items: center; margin-left: 2px; }
+    .r-wa .ic { width: 14px; height: 14px; }
+
+    .avail-card { display: flex; flex-direction: column; }
+    .closure { height: 74px; flex: none; margin: 9px 14px 0; padding: 0 11px; border-radius: 14px; background: #f7f1e8; display: flex; align-items: center; gap: 10px; }
+    .closure-ic { width: 34px; height: 34px; border-radius: 11px; background: #fffdfa; color: var(--accent-strong); display: grid; place-items: center; flex: none; box-shadow: 0 1px 2px rgba(23,19,15,.06); }
+    .closure-ic .ic { width: 17px; height: 17px; }
+    .closure-body { flex: 1; min-width: 0; }
+    .closure-body small { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .closure-body strong { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.015em; margin-top: 3px; }
+    .closure-body span { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .mini-edit { height: 27px; padding: 0 10px; border-radius: 8px; border: 1px solid #e0d6c9; background: #fffdfa; font-size: 10px; font-weight: 700; color: var(--ink-soft); flex: none; }
+    .avail-rows { margin: 5px 17px 0; display: flex; flex-direction: column; }
+    .arow { height: 31px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #f0e9e0; font-size: 10.5px; }
+    .arow:last-child { border-bottom: 0; }
+    .arow > span { font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .arow > b { font-weight: 700; letter-spacing: -.005em; color: var(--ink-soft); white-space: nowrap; }
+    .arow > b.on { display: inline-flex; align-items: center; gap: 5px; color: var(--green); }
+    .arow > b.on i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+      <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.6 14.8 2.2 2.2 4.5-4.7"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 6-2.5 7.5h17C20.5 15 18 15 18 9Z"/><path d="M9.8 20a2.5 2.5 0 0 0 4.4 0"/></symbol>
+      <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3v17.5M12 20.5a2.5 2.5 0 0 0 2.5-2.5M3 12a9 9 0 0 1 18 0c-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0Z"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.7"/><circle cx="6.5" cy="17" r="2.7"/><path d="M8.8 8.6 20 17M8.8 15.4 20 7"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.4-3.6 2.4-5.5 5.5-5.5s5.1 1.9 5.5 5.5"/><path d="M16 5.4a3.1 3.1 0 0 1 0 5.7M17.5 14.8c1.8.6 2.8 2.3 3 5.2"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-chev-small" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand">
+          <span class="brand-mark">a</span>
+          <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
+        </div>
+      </div>
+
+      <div class="side-group">
+        <span class="side-label">Gestione</span>
+        <nav class="side-nav">
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-grid"/></svg> Panoramica</a>
+          <a class="side-link active" href="#"><svg class="ic"><use href="#i-calendar"/></svg> Agenda</a>
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-bell"/></svg> Richieste <span class="side-badge">3</span></a>
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-umbrella"/></svg> Ferie e orari</a>
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-scissors"/></svg> Servizi e prezzi</a>
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-users"/></svg> Clienti</a>
+        </nav>
+      </div>
+
+      <div class="side-group">
+        <span class="side-label">Il salone</span>
+        <nav class="side-nav">
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp <span class="side-dot"></span></a>
+          <a class="side-link" href="#"><svg class="ic"><use href="#i-sliders"/></svg> Impostazioni</a>
+        </nav>
+      </div>
+
+      <div class="side-spacer"></div>
+
+      <div class="side-ferie">
+        <small><svg class="ic"><use href="#i-umbrella"/></svg> Prossima chiusura</small>
+        <strong>8 – 15 febbraio 2027</strong>
+        <span>Ferie programmate · modifica</span>
+      </div>
+      <div class="side-user">
+        <span class="side-avatar">a</span>
+        <div><strong>Antimo</strong><span>Titolare · Antimo Barberia</span></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="top-crumb">Gestione <svg class="ic"><use href="#i-chev-small"/></svg> <b>Agenda</b></div>
+          <span class="top-status"><i></i> WhatsApp collegato</span>
+        </div>
+        <div class="top-right">
+          <div class="search"><svg class="ic"><use href="#i-search"/></svg> Cerca cliente o appuntamento</div>
+          <button class="top-icon"><svg class="ic"><use href="#i-bell"/></svg><i></i></button>
+          <button class="top-new"><svg class="ic"><use href="#i-plus"/></svg> Nuova prenotazione</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>Agenda</h1>
+            <p><i></i> Giovedì 21 gennaio 2027 · 18 appuntamenti in programma</p>
+          </div>
+          <div class="date-nav">
+            <button class="nav-btn"><svg class="ic"><use href="#i-chev-left"/></svg></button>
+            <button class="today-btn">Oggi</button>
+            <span class="date-range">18 – 24 gennaio 2027</span>
+            <button class="nav-btn"><svg class="ic"><use href="#i-chev-right"/></svg></button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div>
+              <div class="kpi-label">Appuntamenti oggi</div>
+              <div class="kpi-value">18</div>
+              <div class="kpi-foot"><b>9</b> al mattino · <b>9</b> al pomeriggio</div>
+            </div>
+            <span class="kpi-icon"><svg class="ic"><use href="#i-calendar"/></svg></span>
+          </div>
+          <div class="kpi">
+            <div>
+              <div class="kpi-label">Incasso stimato</div>
+              <div class="kpi-value">€ 563</div>
+              <div class="kpi-foot">sui 18 servizi prenotati</div>
+            </div>
+            <span class="kpi-icon"><svg class="ic"><use href="#i-scissors"/></svg></span>
+          </div>
+          <div class="kpi">
+            <div>
+              <div class="kpi-label">Slot ancora liberi</div>
+              <div class="kpi-value">6 <small>su 24</small></div>
+              <div class="kpi-foot">3 posti disponibili anche oggi</div>
+            </div>
+            <span class="kpi-icon"><svg class="ic"><use href="#i-clock"/></svg></span>
+          </div>
+          <div class="kpi urgent">
+            <div>
+              <div class="kpi-label">Richieste da approvare</div>
+              <div class="kpi-value">3</div>
+              <div class="kpi-foot">2 spostamenti · 1 disdetta</div>
+            </div>
+            <span class="kpi-icon"><svg class="ic"><use href="#i-bell"/></svg></span>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <!-- CALENDAR -->
+          <section class="card calendar-card">
+            <div class="cal-head">
+              <div class="cal-title"><strong>Giovedì 21 gennaio</strong><span>Vista giorno</span></div>
+              <div class="view-toggle"><span class="on">Giorno</span><span>Settimana</span></div>
+            </div>
+            <div class="week-strip">
+              <div class="ws"><span>Lun</span><b>18</b></div>
+              <div class="ws"><span>Mar</span><b>19</b></div>
+              <div class="ws"><span>Mer</span><b>20</b></div>
+              <div class="ws on"><span>Gio</span><b>21</b></div>
+              <div class="ws"><span>Ven</span><b>22</b></div>
+              <div class="ws"><span>Sab</span><b>23</b></div>
+              <div class="ws closed"><span>Dom</span><b>24</b></div>
+            </div>
+            <div class="timeline-head">
+              <div class="th"><img src="../assets/images/team-marco.jpg" alt=""><div><strong>Marco</strong><span>6 appuntamenti</span></div></div>
+              <div class="th"><img src="../assets/images/team-luca.jpg" alt=""><div><strong>Luca</strong><span>6 appuntamenti</span></div></div>
+              <div class="th"><img src="../assets/images/team-davide.jpg" alt=""><div><strong>Davide</strong><span>6 appuntamenti</span></div></div>
+            </div>
+            <div class="timeline">
+              <!-- time labels -->
+              <span class="t-label" style="top:10px">09:00</span>
+              <span class="t-label" style="top:64px">10:00</span>
+              <span class="t-label" style="top:118px">11:00</span>
+              <span class="t-label" style="top:172px">12:00</span>
+              <span class="t-label" style="top:226px">13:00</span>
+              <span class="t-label" style="top:280px">14:00</span>
+              <span class="t-label" style="top:334px">15:00</span>
+              <span class="t-label" style="top:388px">16:00</span>
+              <span class="t-label" style="top:442px">17:00</span>
+              <span class="t-label" style="top:496px">18:00</span>
+              <span class="t-label" style="top:550px">19:00</span>
+              <span class="now-tag" style="top:calc(10px + 41 * .9px)">09:41</span>
+              <div class="cols">
+                <div class="cal-col">
+                  <div class="apt marco short" style="--t:0; --d:30"><strong>Matteo Conti</strong><span>· Taglio classico</span></div>
+                  <div class="apt marco" style="--t:75; --d:50"><strong>Emanuele Gallo</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt marco short" style="--t:150; --d:25"><strong>Andrea Russo</strong><span>· Barba</span></div>
+                  <div class="apt marco" style="--t:300; --d:50"><strong>Paolo Greco</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt marco" style="--t:375; --d:50"><strong>Roberto Fabbri</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt marco" style="--t:450; --d:50"><strong>Andrea Ricci</strong><span>Taglio + barba · 50 min</span></div>
+                </div>
+                <div class="cal-col">
+                  <div class="apt luca short" style="--t:15; --d:30"><strong>Davide Sala</strong><span>· Taglio classico</span></div>
+                  <div class="apt luca" style="--t:60; --d:50"><strong>Simone Ferri</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt luca" style="--t:135; --d:50"><strong>Lorenzo Vitale</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt luca short" style="--t:330; --d:30"><strong>Tommaso Riva</strong><span>· Taglio bambino</span></div>
+                  <div class="apt luca short" style="--t:375; --d:25"><strong>Marco De Santis</strong><span>· Barba</span></div>
+                  <div class="apt luca" style="--t:420; --d:50"><strong>Giulio Romano</strong><span>Taglio + barba · 50 min</span></div>
+                </div>
+                <div class="cal-col">
+                  <div class="apt davide" style="--t:30; --d:50"><strong>Federico Lombardi</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt davide short" style="--t:105; --d:25"><strong>Stefano Conti</strong><span>· Barba</span></div>
+                  <div class="apt davide short" style="--t:150; --d:30"><strong>Pietro Galli</strong><span>· Taglio classico</span></div>
+                  <div class="apt davide" style="--t:300; --d:50"><strong>Enrico Moretti</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt davide" style="--t:390; --d:50"><strong>Gabriele Testa</strong><span>Taglio + barba · 50 min</span></div>
+                  <div class="apt davide short" style="--t:450; --d:25"><strong>Simone Rizzo</strong><span>· Barba</span></div>
+                </div>
+              </div>
+              <div class="now-line"></div>
+            </div>
+          </section>
+
+          <!-- RIGHT COLUMN -->
+          <div class="right-col">
+            <section class="card requests-card">
+              <div class="card-head">
+                <div class="ch-left"><h3>Richieste</h3><span class="ch-count">3 da gestire</span></div>
+                <button class="ch-link">Vedi tutte <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+              </div>
+
+              <div class="req">
+                <div class="req-head">
+                  <span class="req-avatar warm">EB</span>
+                  <div class="req-who"><strong>Elena Bianchi</strong><span>Taglio + barba · con Marco</span></div>
+                  <span class="req-type move">Spostamento</span>
+                </div>
+                <div class="req-change">
+                  <span class="dchip">Gio 21 · 16:30</span>
+                  <svg class="ic"><use href="#i-arrow-right"/></svg>
+                  <span class="dchip new">Ven 22 · 15:30</span>
+                  <span class="req-when">2 min fa</span>
+                </div>
+                <div class="req-actions">
+                  <button class="r-btn approve"><svg class="ic"><use href="#i-check"/></svg> Approva</button>
+                  <button class="r-btn decline">Rifiuta</button>
+                  <button class="r-wa"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg></button>
+                </div>
+              </div>
+
+              <div class="req">
+                <div class="req-head">
+                  <span class="req-avatar green">PG</span>
+                  <div class="req-who"><strong>Paolo Greco</strong><span>Taglio classico · con Luca</span></div>
+                  <span class="req-type cancel">Disdetta</span>
+                </div>
+                <div class="req-change">
+                  <span class="dchip">Ven 22 gen · 10:00</span>
+                  <span class="req-reason">«Imprevisto di lavoro»</span>
+                  <span class="req-when">18 min fa</span>
+                </div>
+                <div class="req-actions">
+                  <button class="r-btn approve"><svg class="ic"><use href="#i-check"/></svg> Approva</button>
+                  <button class="r-btn decline">Rifiuta</button>
+                  <button class="r-wa"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg></button>
+                </div>
+              </div>
+
+              <div class="req">
+                <div class="req-head">
+                  <span class="req-avatar blue">SC</span>
+                  <div class="req-who"><strong>Sara Conti</strong><span>Taglio bambino · con Davide</span></div>
+                  <span class="req-type move">Spostamento</span>
+                </div>
+                <div class="req-change">
+                  <span class="dchip">Sab 23 · 10:30</span>
+                  <svg class="ic"><use href="#i-arrow-right"/></svg>
+                  <span class="dchip new">Sab 23 · 16:00</span>
+                  <span class="req-when">1 h fa</span>
+                </div>
+                <div class="req-actions">
+                  <button class="r-btn approve"><svg class="ic"><use href="#i-check"/></svg> Approva</button>
+                  <button class="r-btn decline">Rifiuta</button>
+                  <button class="r-wa"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card avail-card">
+              <div class="card-head">
+                <div class="ch-left"><h3>Ferie e disponibilità</h3></div>
+                <button class="ch-link">Gestisci <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+              </div>
+              <div class="closure">
+                <span class="closure-ic"><svg class="ic"><use href="#i-umbrella"/></svg></span>
+                <div class="closure-body">
+                  <small>Prossima chiusura</small>
+                  <strong>8 – 15 febbraio 2027</strong>
+                  <span>Ferie programmate · il salone sarà chiuso</span>
+                </div>
+                <button class="mini-edit">Modifica</button>
+              </div>
+              <div class="avail-rows">
+                <div class="arow"><span>Orari del salone</span><b>Mar–Ven 9–20 · Sab 9–18</b></div>
+                <div class="arow"><span>Giorni di chiusura</span><b>Domenica e lunedì</b></div>
+                <div class="arow"><span>Link di prenotazione su WhatsApp</span><b class="on"><i></i> Attivo</b></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

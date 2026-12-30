@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antimo — Mockup App cliente</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    html, body { width: 1600px; height: 1000px; overflow: hidden; }
+    body {
+      background:
+        radial-gradient(900px 600px at 82% -10%, rgba(215,90,43,.16), transparent 64%),
+        radial-gradient(700px 700px at 52% 110%, rgba(255,255,255,.35), transparent 70%),
+        #e9e1d4;
+      position: relative;
+    }
+    body::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .stage { position: relative; width: 1600px; height: 1000px; display: grid; grid-template-columns: 308px minmax(0, 1fr); gap: 28px; padding: 46px 48px 44px 54px; }
+    .rail { display: flex; flex-direction: column; min-width: 0; position: relative; z-index: 2; }
+    .rail .brand-mark { width: 40px; height: 40px; font-size: 28px; }
+    .rail .brand-name { font-size: 31px; }
+    .rail-main { margin-top: 84px; }
+    .rail-kicker { display: flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: var(--ink-soft); }
+    .rail h1 { font-family: var(--serif); font-weight: 400; font-size: 69px; line-height: .9; letter-spacing: -.03em; margin: 22px 0 22px; }
+    .rail h1 em { font-weight: 400; color: var(--accent-strong); }
+    .rail-main p { font-size: 14.5px; line-height: 1.64; color: var(--ink-soft); font-weight: 500; max-width: 286px; }
+    .rail-legend { margin-top: auto; display: flex; flex-direction: column; }
+    .legend-item { display: flex; gap: 13px; padding: 11px 0 12px; border-top: 1px solid rgba(23,19,15,.15); }
+    .legend-item:first-child { border-top: 0; padding-top: 0; }
+    .legend-num { width: 22px; flex: none; font-size: 10.5px; font-weight: 800; color: var(--accent-strong); padding-top: 2px; letter-spacing: .04em; }
+    .legend-item strong { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+    .legend-item span { display: block; font-size: 11.5px; line-height: 1.42; color: var(--muted); font-weight: 500; margin-top: 2px; max-width: 235px; }
+    .demo-note { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 18px; height: 28px; padding: 0 11px; border: 1px solid rgba(23,19,15,.2); border-radius: 99px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+    .demo-note i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .phones { position: relative; display: flex; align-items: center; justify-content: center; gap: 34px; }
+    .phones::before { content: ''; position: absolute; width: 680px; height: 680px; border-radius: 50%; border: 1px solid rgba(23,19,15,.09); right: -290px; top: -200px; pointer-events: none; }
+    .phones::after { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 1px dashed rgba(23,19,15,.07); left: -190px; bottom: -270px; pointer-events: none; }
+    .phone-col { position: relative; z-index: 2; display: flex; flex-direction: column; }
+    .phone-label { height: 46px; display: flex; align-items: flex-start; gap: 10px; padding: 0 4px; }
+    .phone-label .num { flex: none; width: 25px; height: 25px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; font-size: 9.5px; font-weight: 800; letter-spacing: .03em; margin-top: 1px; }
+    .phone-label strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; }
+    .phone-label span.sub { display: block; font-size: 11.5px; color: var(--ink-soft); font-weight: 500; margin-top: 2px; white-space: nowrap; }
+
+    /* Phone shell */
+    .phone {
+      --s: .86;
+      position: relative;
+      width: calc(390px * var(--s) + 22px);
+      height: calc(844px * var(--s) + 22px);
+      padding: 11px;
+      background: #14110e;
+      border-radius: 55px;
+      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12), 0 2px 3px rgba(255,255,255,.28), 0 44px 70px -24px rgba(23,19,15,.5), 0 18px 30px -12px rgba(23,19,15,.24);
+    }
+    .phone::before, .phone::after { content: ''; position: absolute; background: #14110e; border-radius: 2px; }
+    .phone::before { left: -2px; top: 138px; width: 3px; height: 34px; box-shadow: 0 48px 0 #14110e, 0 104px 0 #14110e; }
+    .phone::after { right: -2px; top: 196px; width: 3px; height: 66px; }
+    .screen-wrap { width: calc(390px * var(--s)); height: calc(844px * var(--s)); border-radius: 44px; overflow: hidden; background: #fbf8f2; position: relative; }
+    .screen { width: 390px; height: 844px; transform: scale(var(--s)); transform-origin: top left; position: relative; overflow: hidden; background: #fbf8f2; color: var(--ink); }
+    .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 102px; height: 29px; border-radius: 99px; background: #14110e; z-index: 80; }
+    .sbar { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 12px 27px 0 30px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; position: relative; z-index: 70; }
+    .sb-right { display: flex; align-items: center; gap: 5px; }
+    .sb-right svg { height: 12px; width: auto; }
+    .battery { width: 24px; height: 12px; border: 1.4px solid var(--ink); border-radius: 3.6px; padding: 1.5px; position: relative; margin-left: 1px; }
+    .battery i { display: block; width: 78%; height: 100%; background: var(--ink); border-radius: 1.5px; }
+    .battery::after { content: ''; position: absolute; right: -3.5px; top: 3px; width: 2px; height: 4.5px; border-radius: 0 2px 2px 0; background: var(--ink); }
+
+    .m-content { padding: 0 22px; }
+    .m-top { height: 40px; display: flex; align-items: center; justify-content: space-between; }
+    .m-brand { display: inline-flex; align-items: center; gap: 7px; }
+    .m-brand .brand-mark { width: 27px; height: 27px; font-size: 19px; padding-bottom: 2px; }
+    .m-brand .brand-name { font-family: var(--serif); font-size: 24px; letter-spacing: -.02em; line-height: 1; }
+    .m-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; position: relative; background: #fff; }
+    .m-icon-btn .ic { width: 17px; height: 17px; }
+    .m-icon-btn .notif-dot { position: absolute; right: 7px; top: 7px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; border: 1.5px solid #fff; }
+    .m-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+
+    /* Tab bar */
+    .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; padding: 9px 20px 0; background: rgba(251,248,242,.97); border-top: 1px solid var(--line-soft); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 60; }
+    .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #a59b90; font-size: 9.5px; font-weight: 700; letter-spacing: -.01em; padding-top: 6px; position: relative; }
+    .tab .ic { width: 21px; height: 21px; stroke-width: 1.8; }
+    .tab.active { color: var(--accent-strong); }
+    .tab.active .ic { stroke-width: 2.2; }
+    .tab.active::before { content: ''; position: absolute; top: -10px; width: 20px; height: 2.5px; border-radius: 99px; background: var(--accent-strong); }
+    .home-ind { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 118px; height: 4px; border-radius: 99px; background: var(--ink); opacity: .82; z-index: 90; }
+
+    /* Home screen */
+    .m-greeting { margin-top: 11px; }
+    .m-date { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .m-greeting h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -.02em; margin-top: 5px; }
+    .next-card { position: relative; overflow: hidden; margin-top: 17px; border-radius: 25px; padding: 17px 18px 16px; background: var(--ink); color: var(--cream); box-shadow: 0 16px 28px -14px rgba(23,19,15,.55); }
+    .next-card .ring { position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -60px; top: -86px; border: 1px solid rgba(243,237,227,.09); pointer-events: none; }
+    .next-card .glow { position: absolute; width: 180px; height: 130px; right: -40px; bottom: -70px; background: radial-gradient(closest-side, rgba(215,90,43,.42), transparent); pointer-events: none; }
+    .next-top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+    .next-label { display: inline-flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: rgba(243,237,227,.64); }
+    .next-label i { width: 6px; height: 6px; border-radius: 50%; background: #e3845e; }
+    .status-chip { display: inline-flex; align-items: center; gap: 4px; height: 23px; padding: 0 8px; border-radius: 99px; background: rgba(98,167,124,.18); color: #9edcb6; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; }
+    .status-chip .ic { width: 11px; height: 11px; stroke-width: 2.8; }
+    .next-body { position: relative; display: flex; align-items: center; gap: 13px; margin-top: 13px; }
+    .date-tile { width: 64px; height: 69px; border-radius: 15px; background: var(--cream); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; }
+    .dt-day { font-family: var(--serif); font-size: 36px; line-height: .82; letter-spacing: -.02em; }
+    .dt-month { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; margin-top: 4px; color: var(--ink-soft); }
+    .ni-service { font-size: 18px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+    .ni-meta { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: rgba(243,237,227,.66); }
+    .ni-meta .ic { width: 13px; height: 13px; }
+    .ni-meta b { font-weight: 700; color: rgba(243,237,227,.88); }
+    .ni-barber { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 11.5px; font-weight: 600; color: rgba(243,237,227,.66); }
+    .ni-barber img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) sepia(.18); border: 1px solid rgba(243,237,227,.25); }
+    .ni-barber b { color: var(--cream); font-weight: 700; }
+    .ni-barber .price { margin-left: auto; font-family: var(--serif); font-size: 23px; line-height: 1; color: var(--cream); }
+    .next-foot { position: relative; display: flex; gap: 8px; margin-top: 14px; }
+    .next-primary { flex: 1; height: 41px; border-radius: 13px; background: var(--cream); color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
+    .next-primary .ic { width: 15px; height: 15px; stroke-width: 2.2; }
+    .next-icon { width: 41px; height: 41px; border-radius: 13px; border: 1px solid rgba(243,237,227,.22); display: grid; place-items: center; color: var(--cream); flex: none; }
+    .next-icon .ic { width: 17px; height: 17px; }
+
+    .sec-row { display: flex; align-items: center; justify-content: space-between; margin-top: 19px; margin-bottom: 10px; }
+    .sec-row h3 { font-size: 13.5px; font-weight: 800; letter-spacing: -.015em; }
+    .sec-row span { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--accent-strong); }
+    .sec-row span .ic { width: 12px; height: 12px; stroke-width: 2.2; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .quick-card { height: 74px; border-radius: 18px; border: 1px solid var(--line-soft); background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 11px; }
+    .q-icon { width: 35px; height: 35px; border-radius: 11px; background: var(--accent-wash); color: var(--accent-strong); display: grid; place-items: center; flex: none; }
+    .q-icon .ic { width: 17px; height: 17px; }
+    .quick-card strong { display: block; font-size: 12px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+    .quick-card span { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .barbers-card { margin-top: 11px; border-radius: 19px; border: 1px solid var(--line-soft); background: #fff; padding: 11px 13px 12px; }
+    .barbers-head { display: flex; align-items: center; justify-content: space-between; }
+    .barbers-head strong { font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .barbers-head span { font-size: 10px; font-weight: 700; color: var(--accent-strong); }
+    .barbers-row { display: flex; align-items: center; gap: 16px; margin-top: 9px; }
+    .barber-mini { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+    .barber-mini img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) sepia(.18); }
+    .reminder-strip { margin-top: 10px; height: 50px; border-radius: 17px; background: var(--accent-wash); border: 1px solid rgba(215,90,43,.16); display: flex; align-items: center; gap: 9px; padding: 0 10px 0 9px; }
+    .rs-icon { width: 30px; height: 30px; border-radius: 10px; background: #fff; color: var(--accent-strong); display: grid; place-items: center; flex: none; }
+    .rs-icon .ic { width: 15px; height: 15px; }
+    .rs-body { flex: 1; min-width: 0; }
+    .rs-body strong { display: block; font-size: 11px; font-weight: 800; letter-spacing: -.01em; }
+    .rs-body span { display: block; font-size: 9.5px; font-weight: 600; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }
+    .toggle { width: 30px; height: 18px; border-radius: 99px; background: var(--accent-strong); position: relative; flex: none; }
+    .toggle i { position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+
+    /* Booking screen */
+    .book-top { height: 44px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; }
+    .circle-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; }
+    .circle-btn .ic { width: 17px; height: 17px; }
+    .book-top-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+    .book-top-spacer { width: 36px; }
+    .book-content { padding-top: 8px; }
+    .steps { display: flex; align-items: center; gap: 5px; height: 20px; }
+    .step-bar { width: 26px; height: 3.5px; border-radius: 99px; background: var(--line); }
+    .step-bar.done { background: var(--ink); }
+    .step-bar.active { background: var(--accent); width: 34px; }
+    .steps-label { margin-left: 4px; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+    .book-title { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: -.02em; margin-top: 11px; margin-bottom: 13px; }
+    .selected-service { height: 60px; border-radius: 18px; background: #fff; border: 1px solid var(--line-soft); display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+    .ss-icon { width: 37px; height: 37px; border-radius: 12px; background: var(--accent-wash); color: var(--accent-strong); display: grid; place-items: center; flex: none; }
+    .ss-icon .ic { width: 18px; height: 18px; }
+    .ss-body { flex: 1; min-width: 0; }
+    .ss-body strong { display: block; font-size: 13px; font-weight: 800; letter-spacing: -.015em; }
+    .ss-body span { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .ss-change { font-size: 10.5px; font-weight: 800; color: var(--accent-strong); padding: 8px 4px 8px 8px; }
+    .field-head { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; margin-bottom: 8px; }
+    .field-head > span:first-child { font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
+    .field-hint { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: var(--muted); }
+    .avail-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .week { display: flex; gap: 6px; }
+    .day { position: relative; flex: 1; height: 62px; border-radius: 15px; border: 1px solid var(--line-soft); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+    .day span { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+    .day b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+    .day i { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .day.off { opacity: .38; }
+    .day.today { border-color: rgba(215,90,43,.55); }
+    .day.today span { color: var(--accent-strong); }
+    .day.active { background: var(--ink); border-color: var(--ink); color: var(--cream); box-shadow: 0 8px 16px -8px rgba(23,19,15,.55); }
+    .day.active span { color: rgba(243,237,227,.66); }
+    .barber-picks { display: flex; gap: 7px; }
+    .barber-pick { position: relative; flex: 1; height: 54px; border-radius: 16px; border: 1px solid var(--line-soft); background: #fff; display: flex; align-items: center; gap: 7px; padding: 0 8px; }
+    .barber-pick img { width: 29px; height: 29px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) sepia(.18); flex: none; }
+    .barber-pick span { font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+    .barber-pick.active { border: 1.5px solid var(--ink); background: #fff; padding: 0 7.5px; box-shadow: 0 7px 15px -9px rgba(23,19,15,.4); }
+    .pick-check { position: absolute; right: -5px; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-strong); color: #fff7f1; display: grid; place-items: center; border: 2px solid #fbf8f2; }
+    .pick-check .ic { width: 9px; height: 9px; stroke-width: 3.2; }
+    .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .slot { height: 38px; border-radius: 12px; border: 1px solid var(--line-soft); background: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; letter-spacing: -.01em; }
+    .slot.off { background: #f3ede5; border-color: transparent; color: #b7ada1; }
+    .slot.active { background: var(--ink); border-color: var(--ink); color: var(--cream); font-weight: 800; box-shadow: 0 8px 16px -8px rgba(23,19,15,.55); }
+    .slot-note { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .slot-note .ic { width: 13px; height: 13px; color: var(--green); }
+    .book-cta { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 22px 28px; background: linear-gradient(180deg, rgba(251,248,242,0) 0%, #fbf8f2 30%); z-index: 50; }
+    .bc-btn { width: 100%; height: 54px; border-radius: 18px; background: var(--accent-strong); color: #fff8f3; display: flex; align-items: center; justify-content: space-between; padding: 0 18px 0 20px; font-size: 14px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 14px 24px -12px rgba(184,67,30,.65); }
+    .bc-btn .ic { width: 18px; height: 18px; stroke-width: 2.2; }
+
+    /* Reservations screen */
+    .res-title { font-family: var(--serif); font-weight: 400; font-size: 37px; line-height: 1; letter-spacing: -.022em; margin-top: 9px; }
+    .res-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 6px; }
+    .seg { display: flex; height: 36px; padding: 3px; border-radius: 12px; background: #eee7dc; margin-top: 13px; }
+    .seg span { flex: 1; display: grid; place-items: center; border-radius: 9px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .seg span.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23,19,15,.1); }
+    .res-card { margin-top: 13px; border-radius: 22px; background: #fff; border: 1px solid var(--line-soft); padding: 15px 16px 14px; box-shadow: 0 10px 24px -18px rgba(23,19,15,.25); }
+    .res-top { display: flex; align-items: center; justify-content: space-between; }
+    .res-pill { display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 8px; border-radius: 99px; background: var(--green-soft); color: var(--green); font-size: 9.5px; font-weight: 800; letter-spacing: .02em; }
+    .res-pill i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .res-when { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .res-service { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; }
+    .res-service h2 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+    .res-service .price { font-family: var(--serif); font-size: 28px; line-height: 1; }
+    .res-meta { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .res-meta div { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .res-meta .ic { width: 14px; height: 14px; color: var(--muted); }
+    .res-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+    .res-act { height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .res-act .ic { width: 15px; height: 15px; }
+    .res-act.move { background: var(--ink); color: var(--cream); }
+    .res-act.cancel { background: #fbf1ee; color: var(--red); border: 1px solid #efd3cb; }
+    .res-note { display: flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 10px; font-weight: 600; color: var(--muted); }
+    .res-note .ic { width: 12px; height: 12px; }
+    .res-label { display: flex; align-items: center; justify-content: space-between; margin-top: 15px; margin-bottom: 8px; }
+    .res-label strong { font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .res-label span { font-size: 10px; font-weight: 700; color: var(--accent-strong); }
+    .res-pending { border-radius: 20px; background: var(--amber-soft); border: 1px solid rgba(150,96,15,.16); padding: 13px 14px 12px; }
+    .rp-top { display: flex; align-items: center; justify-content: space-between; }
+    .rp-pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; background: rgba(150,96,15,.12); color: var(--amber); font-size: 9px; font-weight: 800; letter-spacing: .02em; }
+    .rp-pill i { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+    .rp-when { font-size: 9.5px; font-weight: 700; color: rgba(150,96,15,.8); }
+    .rp-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.015em; margin-top: 8px; }
+    .rp-move { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .rp-date { display: inline-flex; align-items: center; height: 27px; padding: 0 9px; border-radius: 9px; background: rgba(255,255,255,.62); font-size: 10.5px; font-weight: 800; color: var(--ink-soft); }
+    .rp-date.new { background: #fff; color: var(--ink); }
+    .rp-move .ic { width: 13px; height: 13px; color: var(--amber); stroke-width: 2.2; }
+    .rp-note { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 9.5px; font-weight: 600; color: rgba(96,66,22,.72); }
+    .rp-note .ic { width: 11px; height: 11px; }
+    .res-help { height: 42px; margin-top: 10px; padding: 0 13px; border-radius: 14px; background: #fff; border: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-between; }
+    .res-help span:first-child { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .res-help span:last-child { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--accent-strong); }
+    .res-help .ic { width: 12px; height: 12px; stroke-width: 2.2; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+      <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.7"/><circle cx="6.5" cy="17" r="2.7"/><path d="M8.8 8.6 20 17M8.8 15.4 20 7"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 6-2.5 7.5h17C20.5 15 18 15 18 9Z"/><path d="M9.8 20a2.5 2.5 0 0 0 4.4 0"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5V20h13V9.5M9.5 20v-5.5h5V20"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20.2c.6-4 3.4-6.1 7.5-6.1s6.9 2.1 7.5 6.1"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5 8.6 8.6 0 0 1-3.7-.8L4 20l1.4-4.1A7.3 7.3 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8.5 7Z"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12.2a10 10 0 0 1 13 0M9 15.7a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><rect x="2" y="15" width="4" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="8" y="11" width="4" height="10" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="7" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="20" y="3" width="4" height="18" rx="1" fill="currentColor" stroke="none" transform="translate(-2)"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="stage">
+    <!-- Left rail -->
+    <aside class="rail">
+      <div class="brand">
+        <span class="brand-mark">a</span>
+        <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
+      </div>
+      <div class="rail-main">
+        <div class="rail-kicker"><span class="stripe"></span> Mockup prodotto · App cliente</div>
+        <h1>Il tuo<br>barbiere,<br><em>in tasca.</em></h1>
+        <p>Prenotare, scegliere il proprio barbiere e gestire gli appuntamenti. Tutto dall’app, con la conferma e i promemoria direttamente sul telefono.</p>
+      </div>
+      <div class="rail-legend">
+        <div class="legend-item">
+          <span class="legend-num">01</span>
+          <div><strong>Home</strong><span>Il prossimo appuntamento e la prenotazione rapida, a colpo d’occhio.</span></div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">02</span>
+          <div><strong>Prenotazione</strong><span>Servizio, giorno, barbiere e orario: tutto in tre passaggi.</span></div>
+        </div>
+        <div class="legend-item">
+          <span class="legend-num">03</span>
+          <div><strong>Le mie prenotazioni</strong><span>Sposta o disdici in autonomia, e segui lo stato delle richieste.</span></div>
+        </div>
+        <div class="demo-note"><i></i> Dati e contenuti di esempio</div>
+      </div>
+    </aside>
+
+    <!-- Phones -->
+    <main class="phones">
+      <!-- 01 HOME -->
+      <div class="phone-col">
+        <div class="phone-label"><span class="num">01</span><div><strong>Home</strong><span>Il prossimo appuntamento, a colpo d’occhio</span></div></div>
+        <div class="phone">
+          <div class="screen-wrap">
+            <div class="screen home-screen">
+              <div class="island"></div>
+              <div class="sbar">
+                <span>9:41</span>
+                <div class="sb-right">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-signal"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><use href="#i-wifi"/></svg>
+                  <span class="battery"><i></i></span>
+                </div>
+              </div>
+              <div class="m-content">
+                <div class="m-top">
+                  <div class="m-brand"><span class="brand-mark">a</span><span class="brand-name">antimo</span></div>
+                  <button class="m-icon-btn"><svg class="ic"><use href="#i-bell"/></svg><i class="notif-dot"></i></button>
+                </div>
+                <div class="m-greeting">
+                  <div class="m-date">Mercoledì 20 gennaio</div>
+                  <h1>Ciao, Andrea.</h1>
+                </div>
+
+                <div class="next-card">
+                  <div class="ring"></div><div class="glow"></div>
+                  <div class="next-top">
+                    <span class="next-label"><i></i> Prossimo appuntamento</span>
+                    <span class="status-chip"><svg class="ic"><use href="#i-check"/></svg> Confermato</span>
+                  </div>
+                  <div class="next-body">
+                    <div class="date-tile"><span class="dt-day">21</span><span class="dt-month">Gen</span></div>
+                    <div class="next-info">
+                      <div class="ni-service">Taglio + barba</div>
+                      <div class="ni-meta"><svg class="ic"><use href="#i-clock"/></svg> <b>Giovedì · 16:30</b> · 50 min</div>
+                      <div class="ni-barber"><img src="../assets/images/team-marco.jpg" alt=""><span>Con <b>Marco</b></span><span class="price">€ 40</span></div>
+                    </div>
+                  </div>
+                  <div class="next-foot">
+                    <span class="next-primary">Gestisci prenotazione <svg class="ic"><use href="#i-arrow-right"/></svg></span>
+                    <span class="next-icon"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg></span>
+                  </div>
+                </div>
+
+                <div class="sec-row"><h3>Prenota di nuovo</h3><span>Tutti i servizi <svg class="ic"><use href="#i-arrow-right"/></svg></span></div>
+                <div class="quick-grid">
+                  <div class="quick-card">
+                    <span class="q-icon"><svg class="ic"><use href="#i-scissors"/></svg></span>
+                    <div><strong>Taglio classico</strong><span>30 min · € 25</span></div>
+                  </div>
+                  <div class="quick-card">
+                    <span class="q-icon"><svg class="ic"><use href="#i-scissors"/></svg></span>
+                    <div><strong>Taglio + barba</strong><span>50 min · € 40</span></div>
+                  </div>
+                </div>
+
+                <div class="barbers-card">
+                  <div class="barbers-head"><strong>I tuoi barbieri</strong><span>Scegli il tuo</span></div>
+                  <div class="barbers-row">
+                    <div class="barber-mini"><img src="../assets/images/team-marco.jpg" alt="">Marco</div>
+                    <div class="barber-mini"><img src="../assets/images/team-luca.jpg" alt="">Luca</div>
+                    <div class="barber-mini"><img src="../assets/images/team-davide.jpg" alt="">Davide</div>
+                  </div>
+                </div>
+
+                <div class="reminder-strip">
+                  <span class="rs-icon"><svg class="ic"><use href="#i-bell"/></svg></span>
+                  <div class="rs-body"><strong>Promemoria attivo</strong><span>Ti avvisiamo il giorno prima dell’appuntamento.</span></div>
+                  <span class="toggle"><i></i></span>
+                </div>
+              </div>
+
+              <nav class="tabbar">
+                <div class="tab active"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></div>
+                <div class="tab"><svg class="ic"><use href="#i-calendar-plus"/></svg><span>Prenota</span></div>
+                <div class="tab"><svg class="ic"><use href="#i-calendar"/></svg><span>Prenotazioni</span></div>
+                <div class="tab"><svg class="ic"><use href="#i-user"/></svg><span>Profilo</span></div>
+              </nav>
+              <div class="home-ind"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 BOOKING -->
+      <div class="phone-col">
+        <div class="phone-label"><span class="num">02</span><div><strong>Prenotazione</strong><span>Servizio, barbiere e orario in tre passaggi</span></div></div>
+        <div class="phone">
+          <div class="screen-wrap">
+            <div class="screen book-screen">
+              <div class="island"></div>
+              <div class="sbar">
+                <span>9:41</span>
+                <div class="sb-right">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-signal"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><use href="#i-wifi"/></svg>
+                  <span class="battery"><i></i></span>
+                </div>
+              </div>
+              <div class="book-top">
+                <button class="circle-btn"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+                <span class="book-top-title">Prenota</span>
+                <span class="book-top-spacer"></span>
+              </div>
+              <div class="m-content book-content">
+                <div class="steps"><span class="step-bar done"></span><span class="step-bar active"></span><span class="step-bar"></span><span class="steps-label">Passo 2 di 3</span></div>
+                <h1 class="book-title">Quando ti va?</h1>
+
+                <div class="selected-service">
+                  <span class="ss-icon"><svg class="ic"><use href="#i-scissors"/></svg></span>
+                  <div class="ss-body"><strong>Taglio + barba</strong><span>50 min · € 40</span></div>
+                  <span class="ss-change">Cambia</span>
+                </div>
+
+                <div class="field-head"><span>Giorno</span><span class="field-hint">Gennaio 2027</span></div>
+                <div class="week">
+                  <div class="day off"><span>Lun</span><b>18</b></div>
+                  <div class="day off"><span>Mar</span><b>19</b></div>
+                  <div class="day today"><span>Mer</span><b>20</b><i></i></div>
+                  <div class="day active"><span>Gio</span><b>21</b><i></i></div>
+                  <div class="day"><span>Ven</span><b>22</b><i></i></div>
+                  <div class="day"><span>Sab</span><b>23</b><i></i></div>
+                </div>
+
+                <div class="field-head"><span>Barbiere</span><span class="field-hint">Scegli il tuo</span></div>
+                <div class="barber-picks">
+                  <div class="barber-pick active"><img src="../assets/images/team-marco.jpg" alt=""><span>Marco</span><i class="pick-check"><svg class="ic"><use href="#i-check"/></svg></i></div>
+                  <div class="barber-pick"><img src="../assets/images/team-luca.jpg" alt=""><span>Luca</span></div>
+                  <div class="barber-pick"><img src="../assets/images/team-davide.jpg" alt=""><span>Davide</span></div>
+                </div>
+
+                <div class="field-head"><span>Orario</span><span class="field-hint"><i class="avail-dot"></i> Disponibile</span></div>
+                <div class="slots">
+                  <span class="slot">09:00</span><span class="slot">09:30</span><span class="slot">10:00</span><span class="slot">10:30</span>
+                  <span class="slot off">11:00</span><span class="slot">11:30</span><span class="slot">12:00</span><span class="slot">14:30</span>
+                  <span class="slot">15:00</span><span class="slot">15:30</span><span class="slot off">16:00</span><span class="slot active">16:30</span>
+                  <span class="slot">17:00</span><span class="slot off">17:30</span><span class="slot">18:00</span><span class="slot off">18:30</span>
+                </div>
+                <div class="slot-note"><svg class="ic"><use href="#i-check"/></svg> Disponibilità aggiornata in tempo reale</div>
+              </div>
+
+              <div class="book-cta">
+                <div class="bc-btn"><span>Continua · Gio 21, 16:30</span><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+              </div>
+              <div class="home-ind"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 RESERVATIONS -->
+      <div class="phone-col">
+        <div class="phone-label"><span class="num">03</span><div><strong>Le mie prenotazioni</strong><span>Sposta, disdici e segui ogni richiesta</span></div></div>
+        <div class="phone">
+          <div class="screen-wrap">
+            <div class="screen res-screen">
+              <div class="island"></div>
+              <div class="sbar">
+                <span>9:41</span>
+                <div class="sb-right">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-signal"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><use href="#i-wifi"/></svg>
+                  <span class="battery"><i></i></span>
+                </div>
+              </div>
+              <div class="m-content">
+                <div class="m-top">
+                  <div class="m-brand"><span class="brand-mark">a</span><span class="brand-name">antimo</span></div>
+                  <div class="m-avatar">AR</div>
+                </div>
+                <h1 class="res-title">Le mie prenotazioni</h1>
+                <div class="res-sub">2 appuntamenti in arrivo</div>
+                <div class="seg"><span class="on">In arrivo</span><span>Passate</span></div>
+
+                <div class="res-card">
+                  <div class="res-top">
+                    <span class="res-pill"><i></i> Confermato</span>
+                    <span class="res-when">Gio 21 gennaio</span>
+                  </div>
+                  <div class="res-service"><h2>Taglio + barba</h2><span class="price">€ 40</span></div>
+                  <div class="res-meta">
+                    <div><svg class="ic"><use href="#i-calendar"/></svg> Giovedì 21 gennaio · ore 16:30</div>
+                    <div><svg class="ic"><use href="#i-user"/></svg> Con Marco · 50 min</div>
+                    <div><svg class="ic"><use href="#i-pin"/></svg> Antimo Barberia · Via Roma 12</div>
+                  </div>
+                  <div class="res-actions">
+                    <span class="res-act move"><svg class="ic"><use href="#i-calendar-plus"/></svg> Sposta</span>
+                    <span class="res-act cancel"><svg class="ic"><use href="#i-x"/></svg> Disdici</span>
+                  </div>
+                </div>
+                <div class="res-note"><svg class="ic"><use href="#i-info"/></svg> Puoi spostare o disdire fino a 24 ore prima.</div>
+
+                <div class="res-label"><strong>In attesa di conferma</strong><span>1 richiesta</span></div>
+                <div class="res-pending">
+                  <div class="rp-top">
+                    <span class="rp-pill"><i></i> Spostamento richiesto</span>
+                    <span class="rp-when">Oggi, 09:38</span>
+                  </div>
+                  <div class="rp-title">Taglio classico · con Luca</div>
+                  <div class="rp-move">
+                    <span class="rp-date">Sab 23 gen · 10:00</span>
+                    <svg class="ic"><use href="#i-arrow-right"/></svg>
+                    <span class="rp-date new">Lun 25 gen · 10:30</span>
+                  </div>
+                  <div class="rp-note"><svg class="ic"><use href="#i-clock"/></svg> Ti avvisiamo appena il salone conferma la modifica.</div>
+                </div>
+
+                <div class="res-help">
+                  <span>Hai bisogno di aiuto?</span>
+                  <span><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Scrivici su WhatsApp</span>
+                </div>
+              </div>
+
+              <nav class="tabbar">
+                <div class="tab"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></div>
+                <div class="tab"><svg class="ic"><use href="#i-calendar-plus"/></svg><span>Prenota</span></div>
+                <div class="tab active"><svg class="ic"><use href="#i-calendar"/></svg><span>Prenotazioni</span></div>
+                <div class="tab"><svg class="ic"><use href="#i-user"/></svg><span>Profilo</span></div>
+              </nav>
+              <div class="home-ind"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

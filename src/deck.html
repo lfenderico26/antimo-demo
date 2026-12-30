@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Antimo Barberia — Mockup</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    @page { size: 1600px 1000px; margin: 0; }
+    html, body { margin: 0; padding: 0; background: #17130f; }
+    .slide { position: relative; width: 1600px; height: 1000px; overflow: hidden; page-break-after: always; background: #f3ede3; }
+    .slide:last-child { page-break-after: auto; }
+    .slide > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .flow { background: var(--ink); color: var(--cream); padding: 50px 64px 40px; display: flex; flex-direction: column; }
+    .flow::before { content: ''; position: absolute; width: 760px; height: 760px; border-radius: 50%; border: 1px solid rgba(243,237,227,.06); right: -280px; top: -360px; }
+    .flow::after { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(215,90,43,.2), transparent 76%); left: -180px; bottom: -260px; }
+    .flow-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; }
+    .flow-top .brand-mark { width: 36px; height: 36px; font-size: 25px; }
+    .flow-top .brand-name { font-size: 27px; color: var(--cream); }
+    .flow-top .brand-sub { color: rgba(243,237,227,.52); }
+    .flow-top .stripe { background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px); }
+    .page-tag { font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,237,227,.42); }
+    .flow-head { position: relative; z-index: 2; margin-top: 50px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .flow-kicker { display: flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: #e9a181; }
+    .flow-kicker .stripe { background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px); }
+    .flow h1 { font-family: var(--serif); font-weight: 400; font-size: 68px; line-height: .92; letter-spacing: -.028em; margin-top: 16px; }
+    .flow h1 em { font-weight: 400; color: #e98964; }
+    .flow-sub { max-width: 360px; padding-bottom: 5px; font-size: 14px; line-height: 1.62; color: rgba(243,237,227,.62); font-weight: 500; }
+
+    .flow-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 42px; flex: 1; min-height: 0; }
+    .fcard { position: relative; display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 22px; background: rgba(243,237,227,.055); border: 1px solid rgba(243,237,227,.12); min-height: 0; }
+    .fcard.hot { background: linear-gradient(160deg, #c44a23 0%, #a43a18 100%); border-color: rgba(255,255,255,.12); box-shadow: 0 26px 50px -24px rgba(215,90,43,.55); }
+    .fcard-top { display: flex; align-items: center; justify-content: space-between; }
+    .fnum { font-family: var(--serif); font-size: 34px; line-height: 1; color: #e98964; }
+    .fcard.hot .fnum { color: #ffe2d4; }
+    .fic { width: 38px; height: 38px; border-radius: 12px; background: rgba(243,237,227,.09); color: var(--cream); display: grid; place-items: center; }
+    .fcard.hot .fic { background: rgba(255,255,255,.15); }
+    .fic .ic { width: 18px; height: 18px; }
+    .fcard h3 { font-size: 20px; font-weight: 800; line-height: 1.12; letter-spacing: -.025em; margin-top: 28px; }
+    .fcard.hot h3 { color: #fffaf6; }
+    .fcard p { font-size: 13px; line-height: 1.62; font-weight: 500; color: rgba(243,237,227,.62); margin-top: 11px; }
+    .fcard.hot p { color: rgba(255,246,240,.82); }
+    .fcard-tag { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 25px; padding: 0 9px; border-radius: 99px; background: rgba(243,237,227,.08); color: rgba(243,237,227,.72); font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+    .fcard.hot .fcard-tag { background: rgba(255,255,255,.16); color: #fff5ef; }
+    .fcard-tag i { width: 5px; height: 5px; border-radius: 50%; background: #7ec59b; }
+    .fcard.hot .fcard-tag i { background: #ffe2d4; }
+
+    .flow-foot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(243,237,227,.12); font-size: 10.5px; font-weight: 600; color: rgba(243,237,227,.42); letter-spacing: .02em; }
+    .flow-foot b { color: rgba(243,237,227,.7); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <section class="slide"><img src="../mockups/05-overview.png" alt="Panoramica proposta Antimo"></section>
+  <section class="slide"><img src="../mockups/01-landing-hero.png" alt="Landing page Antimo"></section>
+  <section class="slide"><img src="../mockups/03-app-cliente.png" alt="App cliente Antimo"></section>
+  <section class="slide"><img src="../mockups/04-dashboard.png" alt="Dashboard titolare Antimo"></section>
+
+  <section class="slide flow">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 6-2.5 7.5h17C20.5 15 18 15 18 9Z"/><path d="M9.8 20a2.5 2.5 0 0 0 4.4 0"/></symbol>
+        <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+        <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3v17.5M12 20.5a2.5 2.5 0 0 0 2.5-2.5M3 12a9 9 0 0 1 18 0c-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0-1.5-1.4-3-1.4-4.5 0Z"/></symbol>
+      </defs>
+    </svg>
+    <div class="flow-top">
+      <div class="brand">
+        <span class="brand-mark">a</span>
+        <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
+      </div>
+      <span class="page-tag">Proposta di prodotto · Funzionamento</span>
+    </div>
+
+    <div class="flow-head">
+      <div>
+        <div class="flow-kicker"><span class="stripe"></span> Come funziona</div>
+        <h1>Un unico sistema,<br><em>cinque momenti.</em></h1>
+      </div>
+      <p class="flow-sub">Dal primo tocco sul telefono alla poltrona: ogni passaggio è collegato, senza telefonate rincorse e senza appunti sparsi.</p>
+    </div>
+
+    <div class="flow-grid">
+      <div class="fcard">
+        <div class="fcard-top"><span class="fnum">01</span><span class="fic"><svg class="ic"><use href="#i-calendar-plus"/></svg></span></div>
+        <h3>Il cliente prenota</h3>
+        <p>Dall’app, dal sito o scrivendo su WhatsApp. Sceglie servizio, barbiere e orario tra quelli davvero liberi.</p>
+        <span class="fcard-tag"><i></i> App · Sito · WhatsApp</span>
+      </div>
+      <div class="fcard">
+        <div class="fcard-top"><span class="fnum">02</span><span class="fic"><svg class="ic"><use href="#i-bell"/></svg></span></div>
+        <h3>Riceve conferma e promemoria</h3>
+        <p>La conferma è immediata. Il promemoria arriva come notifica push sull’app, oppure su WhatsApp per chi prenota dal sito.</p>
+        <span class="fcard-tag"><i></i> Push · WhatsApp</span>
+      </div>
+      <div class="fcard">
+        <div class="fcard-top"><span class="fnum">03</span><span class="fic"><svg class="ic"><use href="#i-arrows"/></svg></span></div>
+        <h3>Cambia piani, quando serve</h3>
+        <p>Dall’app sposta o disdice in autonomia. Chi ha prenotato dal sito riceve su WhatsApp un link personale per fare lo stesso.</p>
+        <span class="fcard-tag"><i></i> Link personale</span>
+      </div>
+      <div class="fcard hot">
+        <div class="fcard-top"><span class="fnum">04</span><span class="fic"><svg class="ic"><use href="#i-check"/></svg></span></div>
+        <h3>Tu approvi, l’agenda si aggiorna</h3>
+        <p>Spostamenti e disdette arrivano nella pagina Richieste. Un tocco per approvare o rifiutare: il calendario è già in ordine.</p>
+        <span class="fcard-tag"><i></i> Dashboard titolare</span>
+      </div>
+      <div class="fcard">
+        <div class="fcard-top"><span class="fnum">05</span><span class="fic"><svg class="ic"><use href="#i-umbrella"/></svg></span></div>
+        <h3>Il salone resta in ordine</h3>
+        <p>Ferie, orari, servizi e link WhatsApp automatico in un’unica postazione, da computer o da telefono.</p>
+        <span class="fcard-tag"><i></i> Sempre con te</span>
+      </div>
+    </div>
+
+    <div class="flow-foot">
+      <span><b>Antimo Barberia</b> · Mockup dimostrativo · dati e contenuti di esempio</span>
+      <span>05 / 05</span>
+    </div>
+  </section>
+</body>
+</html>

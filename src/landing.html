@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antimo Barberia — Prenota il tuo appuntamento</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 56px; }
+
+    /* ---------- Top bar ---------- */
+    .topbar { height: 38px; background: var(--ink); color: #e9e0d4; font-size: 12px; font-weight: 600; }
+    .topbar .wrap { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+    .topbar-left { display: flex; align-items: center; gap: 7px; }
+    .topbar-left .ic { width: 14px; height: 14px; color: #e9a083; }
+    .topbar-mid { display: flex; align-items: center; gap: 8px; color: rgba(243,237,227,.78); }
+    .topbar-mid i { width: 6px; height: 6px; border-radius: 50%; background: #77c79b; box-shadow: 0 0 0 3px rgba(119,199,155,.16); }
+    .topbar-right { justify-self: end; display: inline-flex; align-items: center; gap: 7px; color: #f3b598; }
+    .topbar-right .ic { width: 14px; height: 14px; }
+
+    /* ---------- Nav ---------- */
+    .nav { height: 84px; background: var(--cream); position: relative; z-index: 20; }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .nav-links a { padding: 6px 0; transition: color .15s; }
+    .nav-links a:hover { color: var(--accent-strong); }
+    .nav-actions { display: flex; align-items: center; gap: 22px; }
+    .nav-login { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .nav-actions .btn .ic { width: 16px; height: 16px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 30px 0 66px; background: var(--cream); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 56px; align-items: center; }
+    .hero-copy { padding: 20px 0 16px; }
+    .kicker { display: inline-flex; align-items: center; gap: 11px; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(80px, 7.35vw, 108px); line-height: .88; letter-spacing: -.032em; margin: 25px 0 28px; }
+    .hero h1 em { font-weight: 400; color: var(--accent-strong); }
+    .lede { font-size: 18px; line-height: 1.6; color: var(--ink-soft); max-width: 548px; font-weight: 500; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 32px; }
+    .btn-lg { height: 58px; padding: 0 28px; font-size: 15px; }
+    .hero-points { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 0; margin: 27px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+    .hero-points li { display: flex; align-items: center; gap: 7px; }
+    .hero-points .ic { width: 16px; height: 16px; color: var(--accent-strong); stroke-width: 2.4; }
+    .hero-visual { position: relative; padding: 14px 0 28px 42px; }
+    .hero-photo { position: relative; height: 640px; border-radius: 30px; overflow: hidden; box-shadow: 0 34px 74px rgba(23,19,15,.22); background: #2b211b; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 50%; filter: saturate(.94) contrast(1.02); }
+    .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,0) 56%, rgba(23,19,15,.5) 100%); }
+    .hero-photo-note { position: absolute; left: 28px; bottom: 26px; z-index: 2; color: var(--cream); display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .hero-photo-note .stripe { background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px); }
+    .float-chip { position: absolute; left: 4px; top: 48px; z-index: 3; display: flex; align-items: center; gap: 9px; padding: 11px 16px 11px 13px; border-radius: 99px; background: rgba(251,248,242,.96); font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-md); white-space: nowrap; }
+    .float-chip i { width: 8px; height: 8px; border-radius: 50%; background: #3f8f65; box-shadow: 0 0 0 4px rgba(63,143,101,.14); }
+    .float-chip span { color: var(--muted); font-weight: 600; }
+    .float-card { position: absolute; left: 0; bottom: 0; z-index: 4; width: 338px; display: flex; align-items: center; gap: 13px; padding: 16px 18px; background: var(--paper); border-radius: 20px; box-shadow: var(--shadow-lg); }
+    .fc-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; flex: none; }
+    .fc-icon .ic { width: 22px; height: 22px; stroke-width: 2; }
+    .fc-body { flex: 1; min-width: 0; }
+    .fc-top { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+    .fc-top .ic { width: 15px; height: 15px; stroke-width: 2.6; }
+    .fc-title { font-size: 14px; font-weight: 800; letter-spacing: -.012em; }
+    .fc-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+    /* ---------- Shared section headings ---------- */
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
+    .sec-head h2, .section-title { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: .95; letter-spacing: -.026em; margin-top: 17px; }
+    .section-title em, .sec-head h2 em { font-weight: 400; color: var(--accent-strong); }
+    .sec-note { max-width: 348px; font-size: 15px; line-height: 1.66; color: var(--ink-soft); font-weight: 500; padding-bottom: 7px; }
+    .link-arrow { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .link-arrow .ic { width: 18px; height: 18px; transition: transform .2s; }
+    .link-arrow:hover .ic { transform: translate(2px, -2px); }
+
+    /* ---------- Services ---------- */
+    .services { position: relative; z-index: 3; background: var(--paper); border-radius: 36px 36px 0 0; padding: 100px 0 108px; }
+    .service-layout { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 54px; align-items: stretch; }
+    .service-list { display: flex; flex-direction: column; }
+    .service-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 70px 48px; align-items: center; gap: 22px; min-height: 126px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .service-row:last-child { border-bottom: 1px solid var(--line); }
+    .s-name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1; letter-spacing: -.016em; }
+    .s-name .pill { font-family: var(--sans); font-size: 10.5px; height: 24px; letter-spacing: 0; }
+    .s-desc { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); margin-top: 8px; font-weight: 500; max-width: 440px; }
+    .s-meta { text-align: right; }
+    .s-price { font-family: var(--serif); font-size: 33px; line-height: 1; }
+    .s-time { display: flex; align-items: center; justify-content: flex-end; gap: 5px; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 5px; }
+    .s-time .ic { width: 13px; height: 13px; }
+    .s-go { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: background .18s, color .18s; }
+    .s-go .ic { width: 18px; height: 18px; }
+    .service-row:hover .s-go { background: var(--ink); color: var(--cream); }
+    .service-visual { position: relative; border-radius: 26px; overflow: hidden; min-height: 504px; background: #2a231e; }
+    .service-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: saturate(.86) contrast(1.03); }
+    .service-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,0) 48%, rgba(23,19,15,.88) 100%); }
+    .sv-caption { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 2; color: var(--cream); }
+    .sv-caption .stripe { background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px); margin-bottom: 14px; }
+    .sv-caption p { font-family: var(--serif); font-size: 34px; line-height: 1.02; letter-spacing: -.015em; }
+    .sv-caption span { display: block; font-size: 12px; font-weight: 600; color: rgba(243,237,227,.7); margin-top: 9px; }
+
+    /* ---------- How it works ---------- */
+    .how { background: var(--ink); color: var(--cream); padding: 100px 0 92px; }
+    .kicker-light { color: rgba(243,237,227,.64); }
+    .how .sec-note { color: rgba(243,237,227,.64); }
+    .how .section-title em { color: #ea8a64; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
+    .step { padding-top: 24px; border-top: 1px solid rgba(243,237,227,.2); }
+    .step-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 22px; }
+    .step-num { font-family: var(--serif); font-size: 66px; line-height: .78; color: var(--accent); }
+    .step-ic { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(243,237,227,.24); display: grid; place-items: center; color: var(--cream); }
+    .step h3 { font-size: 21px; font-weight: 700; letter-spacing: -.018em; margin-bottom: 11px; }
+    .step p { font-size: 14.5px; line-height: 1.68; color: rgba(243,237,227,.65); font-weight: 500; max-width: 350px; }
+    .how-callout { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 50px; padding-top: 28px; border-top: 1px solid rgba(243,237,227,.2); }
+    .how-callout p { font-size: 18px; line-height: 1.5; color: rgba(243,237,227,.76); font-weight: 500; max-width: 720px; }
+    .how-callout p strong { color: var(--cream); font-weight: 700; }
+    .link-light { display: inline-flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; color: #f0a98d; white-space: nowrap; }
+    .link-light .ic { width: 18px; height: 18px; }
+
+    /* ---------- Channels ---------- */
+    .channels { padding: 100px 0 108px; background: var(--cream); }
+    .channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 46px; }
+    .channel-card { position: relative; min-height: 548px; border-radius: 28px; padding: 38px 36px; overflow: hidden; }
+    .channel-app { background: var(--paper); border: 1px solid var(--line); }
+    .channel-wa { background: var(--ink); color: var(--cream); }
+    .channel-copy { position: relative; z-index: 3; max-width: 296px; }
+    .channel-card h3 { font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: .96; letter-spacing: -.022em; margin: 18px 0 15px; }
+    .channel-card p { font-size: 14.5px; line-height: 1.66; color: var(--ink-soft); font-weight: 500; }
+    .channel-wa p { color: rgba(243,237,227,.68); }
+    .channel-wa h3 em { color: #ea8a64; }
+    .store-row { display: flex; gap: 9px; margin-top: 26px; }
+    .store-btn { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 13px; border-radius: 12px; background: var(--ink); color: var(--cream); font-size: 9.5px; line-height: 1.15; font-weight: 600; letter-spacing: .01em; }
+    .store-btn strong { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; }
+    .store-btn .ic { width: 19px; height: 19px; }
+    .channel-note { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .channel-note .ic { width: 15px; height: 15px; color: var(--green); stroke-width: 2.2; }
+    .channel-wa .channel-note { color: rgba(243,237,227,.5); }
+    .channel-wa .channel-note .ic { color: #7ec59b; }
+
+    /* Mini phone preview */
+    .mini-phone { position: absolute; right: 34px; bottom: 26px; z-index: 2; width: 228px; height: 462px; border: 7px solid var(--ink); border-radius: 38px; background: #fbf9f5; overflow: hidden; transform: rotate(5deg); box-shadow: 0 30px 58px rgba(23,19,15,.24); padding: 0 15px; color: var(--ink); }
+    .mp-status { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 800; padding: 11px 4px 6px; }
+    .mp-status i { width: 38px; height: 14px; border-radius: 99px; background: var(--ink); margin-left: 26px; }
+    .mp-hello { font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 10px; }
+    .mp-title { font-family: var(--serif); font-size: 25px; line-height: 1; margin-top: 2px; }
+    .mp-card { margin-top: 14px; background: var(--ink); color: var(--cream); border-radius: 17px; padding: 14px; }
+    .mp-card small { display: block; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #e9a083; }
+    .mp-card b { display: block; font-size: 13px; font-weight: 700; margin-top: 5px; letter-spacing: -.01em; }
+    .mp-card span { display: block; font-size: 9px; color: rgba(243,237,227,.62); margin-top: 3px; font-weight: 500; }
+    .mp-btn { margin-top: 12px; height: 38px; border-radius: 99px; background: var(--accent-strong); color: #fff7f1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 10.5px; font-weight: 800; }
+    .mp-btn .ic { width: 12px; height: 12px; }
+    .mp-label { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; font-size: 10.5px; font-weight: 800; }
+    .mp-label span { color: var(--accent-strong); font-size: 9px; }
+    .mp-barber { display: flex; align-items: center; gap: 8px; margin-top: 8px; background: #fff; border: 1px solid var(--line-soft); border-radius: 13px; padding: 7px 9px; }
+    .mp-barber img { width: 27px; height: 27px; border-radius: 50%; object-fit: cover; filter: grayscale(1) sepia(.15); }
+    .mp-barber b { display: block; font-size: 9.5px; }
+    .mp-barber span { display: block; font-size: 8px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .mp-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: rgba(255,255,255,.94); border-top: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-around; padding: 0 16px 6px; }
+    .mp-tabs .ic { width: 17px; height: 17px; color: #aca297; }
+    .mp-tabs .ic.on { color: var(--accent-strong); stroke-width: 2.2; }
+
+    /* WhatsApp chat preview */
+    .wa-chat { position: absolute; right: 28px; bottom: 26px; z-index: 3; width: 254px; display: flex; flex-direction: column; gap: 9px; transform: rotate(-1.6deg); }
+    .wa-bubble { max-width: 88%; padding: 11px 13px; font-size: 11.5px; line-height: 1.45; font-weight: 500; }
+    .wa-user { align-self: flex-end; background: var(--accent-strong); color: #fff8f3; border-radius: 15px 15px 4px 15px; font-weight: 600; }
+    .wa-bot { align-self: flex-start; background: #2b2620; border: 1px solid rgba(243,237,227,.13); color: rgba(243,237,227,.9); border-radius: 15px 15px 15px 4px; padding: 10px; width: 94%; max-width: 94%; }
+    .wa-bot-top { display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #7ec59b; margin-bottom: 7px; }
+    .wa-bot-top .brand-mark { width: 17px; height: 17px; font-size: 12px; padding-bottom: 1px; }
+    .wa-link { display: flex; align-items: center; gap: 10px; background: rgba(243,237,227,.07); border: 1px solid rgba(243,237,227,.13); border-radius: 11px; padding: 9px 10px; margin-top: 8px; }
+    .wa-link-ic { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: #fff6f0; display: grid; place-items: center; flex: none; }
+    .wa-link-ic .ic { width: 15px; height: 15px; }
+    .wa-link b { display: block; font-size: 10.5px; color: var(--cream); }
+    .wa-link span { display: block; font-size: 8.5px; color: rgba(243,237,227,.5); margin-top: 2px; font-weight: 600; }
+    .wa-time { display: block; text-align: right; font-size: 8.5px; color: rgba(243,237,227,.4); margin-top: 7px; font-weight: 600; }
+
+    /* ---------- Team ---------- */
+    .team { padding: 100px 0 108px; background: var(--paper); border-radius: 36px 36px 0 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 46px; }
+    .member-photo { position: relative; height: 470px; border-radius: 24px; overflow: hidden; background: #2a2723; }
+    .member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; filter: grayscale(1) sepia(.18) contrast(1.06) brightness(.98); }
+    .member-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,0) 58%, rgba(23,19,15,.42) 100%); }
+    .member-badge { position: absolute; left: 16px; top: 16px; z-index: 2; }
+    .member-info { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 4px 0; }
+    .member-name { font-size: 26px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+    .member-role { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 5px; }
+    .member-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+    .member-tag { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--line); padding: 5px 10px; border-radius: 99px; }
+    .member-go { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; flex: none; margin-top: 2px; transition: background .18s, color .18s; }
+    .member-go .ic { width: 17px; height: 17px; }
+    .member:hover .member-go { background: var(--ink); color: var(--cream); }
+
+    /* ---------- Salon ---------- */
+    .salon { padding: 100px 0 108px; background: var(--cream); }
+    .salon-grid { display: grid; grid-template-columns: 1.24fr .86fr; gap: 24px; margin-top: 46px; align-items: stretch; }
+    .salon-photo { position: relative; border-radius: 28px; overflow: hidden; min-height: 540px; background: #2a211a; }
+    .salon-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; filter: saturate(.84) sepia(.08) contrast(1.03) brightness(1.03); }
+    .salon-card { background: var(--paper); border: 1px solid var(--line-soft); border-radius: 28px; padding: 38px 38px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+    .salon-card h3 { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: .98; letter-spacing: -.02em; margin: 15px 0 17px; }
+    .salon-card h3 em { color: var(--accent-strong); }
+    .salon-card p { font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); font-weight: 500; }
+    .quote-author { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .quote-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--cream); font-family: var(--serif); font-size: 21px; display: grid; place-items: center; flex: none; }
+    .quote-author .quote-avatar { display: grid; color: var(--cream); font-size: 22px; font-weight: 400; line-height: 1; padding-bottom: 3px; margin-top: 0; }
+    .quote-author strong { display: block; font-size: 13px; }
+    .quote-author span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+    .fact { background: var(--cream); border-radius: 15px; padding: 13px 12px; }
+    .fact strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; }
+    .fact span { display: block; font-size: 11px; line-height: 1.35; color: var(--ink-soft); font-weight: 600; margin-top: 5px; }
+
+    /* ---------- Reviews ---------- */
+    .reviews { padding: 100px 0 108px; background: var(--paper); border-radius: 36px 36px 0 0; }
+    .reviews-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 64px; align-items: start; }
+    .reviews-left .section-title { font-size: 62px; }
+    .reviews-left p { max-width: 330px; margin-top: 24px; font-size: 15px; line-height: 1.68; color: var(--ink-soft); font-weight: 500; }
+    .review-feature { background: var(--cream); border-radius: 26px; padding: 34px 36px 30px; }
+    .stars { display: flex; gap: 3px; color: var(--accent); margin-bottom: 17px; }
+    .stars svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+    .review-feature blockquote { margin: 0 0 24px; font-family: var(--serif); font-weight: 400; font-size: 35px; line-height: 1.12; letter-spacing: -.016em; }
+    .review-person { display: flex; align-items: center; gap: 11px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; background: var(--accent-strong); color: #fff7f1; flex: none; }
+    .review-person .avatar { color: #fff7f1; font-size: 12.5px; font-weight: 800; margin-top: 0; }
+    .review-person .avatar.dark { background: var(--ink); color: var(--cream); }
+    .review-person .avatar.green { background: var(--green); color: #f2faf4; }
+    .review-person strong { display: block; font-size: 13.5px; letter-spacing: -.01em; }
+    .review-person span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .review-small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .review-small { background: var(--cream); border-radius: 20px; padding: 24px 24px 22px; }
+    .review-small .stars { margin-bottom: 13px; }
+    .review-small .stars svg { width: 13px; height: 13px; }
+    .review-small p { font-size: 14px; line-height: 1.62; color: var(--ink-soft); font-weight: 500; margin-bottom: 18px; }
+
+    /* ---------- FAQ ---------- */
+    .faq { padding: 100px 0 108px; background: var(--cream); }
+    .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 72px; align-items: start; }
+    .faq-left .section-title { font-size: 62px; }
+    .faq-left p { max-width: 330px; margin-top: 23px; font-size: 15px; line-height: 1.68; color: var(--ink-soft); font-weight: 500; }
+    .faq-left .link-arrow { margin-top: 24px; color: var(--accent-strong); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: 18px; font-weight: 700; letter-spacing: -.012em; cursor: pointer; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-plus { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; flex: none; color: var(--ink-soft); transition: background .18s, color .18s, transform .18s; }
+    .faq-plus .ic { width: 15px; height: 15px; }
+    .faq-list details[open] .faq-plus { background: var(--ink); border-color: var(--ink); color: var(--cream); transform: rotate(45deg); }
+    .faq-a { padding: 0 56px 22px 0; font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); font-weight: 500; max-width: 680px; }
+
+    /* ---------- CTA + Footer ---------- */
+    .cta-footer { background: var(--ink); color: var(--cream); border-radius: 36px 36px 0 0; padding: 96px 0 32px; margin-top: -1px; }
+    .cta-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 70px; align-items: end; padding-bottom: 68px; border-bottom: 1px solid rgba(243,237,227,.16); }
+    .cta-grid h2 { font-family: var(--serif); font-weight: 400; font-size: 86px; line-height: .89; letter-spacing: -.03em; margin: 17px 0 31px; }
+    .cta-grid h2 em { font-weight: 400; color: #ea8a64; }
+    .cta-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-outline-light { border: 1.5px solid rgba(243,237,227,.32); color: var(--cream); }
+    .contact-cols { display: grid; grid-template-columns: 1fr 1.16fr; gap: 34px; padding-bottom: 4px; }
+    .contact-block h4 { font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,237,227,.48); margin-bottom: 14px; }
+    .contact-block p { font-size: 15px; line-height: 1.62; color: rgba(243,237,227,.86); font-weight: 500; }
+    .contact-block .small-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #f0a98d; margin-top: 14px; }
+    .contact-block .small-link .ic { width: 15px; height: 15px; }
+    .hours-row { display: flex; justify-content: space-between; gap: 18px; padding: 6px 0; font-size: 13.5px; font-weight: 600; color: rgba(243,237,227,.86); border-bottom: 1px dashed rgba(243,237,227,.13); }
+    .hours-row:last-child { border-bottom: 0; }
+    .hours-row span:last-child { color: rgba(243,237,227,.53); font-weight: 500; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; font-size: 12px; font-weight: 500; color: rgba(243,237,227,.5); }
+    .footer-left { display: flex; align-items: center; gap: 16px; }
+    .footer .brand-mark { width: 32px; height: 32px; font-size: 22px; }
+    .footer .brand-name { color: var(--cream); font-size: 24px; }
+    .footer .brand-sub { color: rgba(243,237,227,.5); }
+    .footer-links { display: flex; align-items: center; gap: 24px; }
+    .footer-links a:hover { color: var(--cream); }
+  </style>
+</head>
+<body class="landing">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m8.4 14.6 2.3 2.3 4.7-4.6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.7"/><circle cx="6.5" cy="17" r="2.7"/><path d="M8.8 8.6 20 17M8.8 15.4 20 7"/></symbol>
+      <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 6-2.5 7.5h17C20.5 15 18 15 18 9Z"/><path d="M9.8 20a2.5 2.5 0 0 0 4.4 0"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5 8.6 8.6 0 0 1-3.7-.8L4 20l1.4-4.1A7.3 7.3 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8.5 7Z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.4-3.6 2.4-5.5 5.5-5.5s5.1 1.9 5.5 5.5"/><path d="M16 5.4a3.1 3.1 0 0 1 0 5.7M17.5 14.8c1.8.6 2.8 2.3 3 5.2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.5 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-2-.9-3.2-.9-1.7 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-3.9ZM14.1 5.4c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.3 3.2a1.3 1.3 0 0 0-.7 1.2v15.2c0 .5.3 1 .7 1.2l8.5-8.8-8.5-8.8Zm9.8 7.5 2.8-2.9-10-5.7c-.3-.2-.7-.2-1-.1l8.2 8.7Zm0 2.6-8.2 8.7c.3.1.7.1 1-.1l10-5.7-2.8-2.9Zm4.2-1.4 2.4 1.4c.8.4.8 1.6 0 2l-2.4 1.4-3.1-2.4 3.1-2.4Z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.4c0 4.4 2.8 7.7 7 9.4 4.2-1.7 7-5 7-9.4V6l-7-2.8Z"/><path d="m8.8 12 2.2 2.2 4.3-4.6"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3L2.8 9.5l6.4-.9L12 2.8Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-left"><svg class="ic"><use href="#i-pin"/></svg> Via Roma 12, Milano</div>
+      <div class="topbar-mid"><i></i> Aperto oggi fino alle 20:00</div>
+      <a class="topbar-right" href="#"><svg class="ic ic-fill" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Scrivici su WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#" class="brand" aria-label="Antimo Barberia">
+        <span class="brand-mark">a</span>
+        <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe"></span> Barberia</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#servizi">Servizi</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#team">Team</a>
+        <a href="#salone">Il salone</a>
+        <a href="#domande">Domande</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-login" href="#">Accedi</a>
+        <a class="btn btn-primary btn-sm" href="#">Prenota ora <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="kicker"><span class="stripe"></span> Barberia contemporanea · Milano</div>
+        <h1>Il tuo taglio,<br><em>senza pensieri.</em></h1>
+        <p class="lede">Scegli il servizio, il tuo barbiere e l’orario che preferisci. Prenoti in mezzo minuto, da computer o telefono, e ricevi la conferma su WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#">Prenota un appuntamento <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="#"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Prenota da WhatsApp</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="ic"><use href="#i-check"/></svg> Conferma immediata</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Promemoria automatici</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Sposti o disdici in un attimo</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="../assets/images/hero.jpg" alt="Barbiere al lavoro con forbici e rasoio">
+          <div class="hero-photo-note"><span class="stripe"></span> Precisione, calma, cura del dettaglio.</div>
+        </div>
+        <div class="float-chip"><i></i> Prossimo posto libero <span>· oggi, 17:30</span></div>
+        <div class="float-card">
+          <div class="fc-icon"><svg class="ic"><use href="#i-calendar"/></svg></div>
+          <div class="fc-body">
+            <div class="fc-top">Prenotazione confermata <svg class="ic"><use href="#i-check"/></svg></div>
+            <div class="fc-title">Giovedì 21 · ore 16:30</div>
+            <div class="fc-sub">Marco · Taglio + barba · 50 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="servizi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker"><span class="stripe"></span> I servizi</div>
+          <h2>Quello che serve,<br><em>fatto come si deve.</em></h2>
+        </div>
+        <p class="sec-note">Prezzi chiari e durata reale: quando prenoti sai già quanto tempo ti prendi e quanto spendi. Nessuna sorpresa alla cassa.</p>
+      </div>
+      <div class="service-layout">
+        <div class="service-list">
+          <a class="service-row" href="#">
+            <div>
+              <div class="s-name">Taglio classico</div>
+              <div class="s-desc">Consulenza, lavaggio, taglio e styling finale.</div>
+            </div>
+            <div class="s-meta"><div class="s-price">€ 25</div><div class="s-time"><svg class="ic"><use href="#i-clock"/></svg> 30 min</div></div>
+            <span></span>
+            <span class="s-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span>
+          </a>
+          <a class="service-row" href="#">
+            <div>
+              <div class="s-name">Taglio + barba <span class="pill pill-accent">Il più richiesto</span></div>
+              <div class="s-desc">Il rituale completo: taglio, barba modellata e rifinitura a rasoio.</div>
+            </div>
+            <div class="s-meta"><div class="s-price">€ 40</div><div class="s-time"><svg class="ic"><use href="#i-clock"/></svg> 50 min</div></div>
+            <span></span>
+            <span class="s-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span>
+          </a>
+          <a class="service-row" href="#">
+            <div>
+              <div class="s-name">Barba e rifinitura</div>
+              <div class="s-desc">Contorni netti, panno caldo, olio e balsamo lenitivo.</div>
+            </div>
+            <div class="s-meta"><div class="s-price">€ 18</div><div class="s-time"><svg class="ic"><use href="#i-clock"/></svg> 25 min</div></div>
+            <span></span>
+            <span class="s-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span>
+          </a>
+          <a class="service-row" href="#">
+            <div>
+              <div class="s-name">Taglio bambino</div>
+              <div class="s-desc">Fino a 12 anni. Con calma, anche alla prima esperienza.</div>
+            </div>
+            <div class="s-meta"><div class="s-price">€ 16</div><div class="s-time"><svg class="ic"><use href="#i-clock"/></svg> 25 min</div></div>
+            <span></span>
+            <span class="s-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span>
+          </a>
+        </div>
+        <aside class="service-visual">
+          <img src="../assets/images/detail-3.jpg" alt="Dettaglio di un taglio con macchinetta">
+          <div class="sv-caption">
+            <div class="stripe"></div>
+            <p>«Fatto bene,<br>con il tempo giusto.»</p>
+            <span>Il nostro modo di lavorare, ogni giorno.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how" id="come-funziona">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker kicker-light"><span class="stripe" style="background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px)"></span> Come funziona</div>
+          <h2 class="section-title">Dalla voglia di cambiare<br><em>al giorno giusto.</em></h2>
+        </div>
+        <p class="sec-note">Nessuna telefonata, nessuna attesa al telefono. Scegli quello che vuoi, al resto pensiamo noi.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-top"><span class="step-num">1</span><span class="step-ic"><svg class="ic"><use href="#i-scissors"/></svg></span></div>
+          <h3>Scegli il servizio</h3>
+          <p>Taglio, barba o entrambi. Vedi durata e prezzo prima ancora di prenotare.</p>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">2</span><span class="step-ic"><svg class="ic"><use href="#i-calendar-plus"/></svg></span></div>
+          <h3>Trova il tuo momento</h3>
+          <p>Gli orari liberi sono sempre aggiornati. Se vuoi, scegli anche da quale barbiere andare.</p>
+        </div>
+        <div class="step">
+          <div class="step-top"><span class="step-num">3</span><span class="step-ic"><svg class="ic"><use href="#i-bell"/></svg></span></div>
+          <h3>Conferma e pensiamo a tutto noi</h3>
+          <p>Ricevi la conferma e un promemoria prima dell’appuntamento. Se cambiano i piani, sposti o disdici in un attimo.</p>
+        </div>
+      </div>
+      <div class="how-callout">
+        <p><strong>Non vuoi scaricare l’app?</strong> Prenoti dal sito con le stesse funzioni e ricevi su WhatsApp il link per gestire il tuo appuntamento.</p>
+        <a class="link-light" href="#scegli">Scopri come <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Channels -->
+  <section class="channels" id="scegli">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker"><span class="stripe"></span> Scegli come prenotare</div>
+          <h2>Due modi per prenotare,<br><em>una sola esperienza.</em></h2>
+        </div>
+        <p class="sec-note">L’app per chi vuole tutto a portata di mano. Il sito e WhatsApp per chi preferisce fare in un attimo, senza registrarsi.</p>
+      </div>
+      <div class="channel-grid">
+        <article class="channel-card channel-app">
+          <div class="channel-copy">
+            <span class="pill pill-ink">App Antimo</span>
+            <h3>Sempre in tasca.</h3>
+            <p>Prenoti, controlli e sposti i tuoi appuntamenti dall’app. La conferma e il promemoria arrivano direttamente sul telefono.</p>
+            <div class="store-row">
+              <span class="store-btn"><svg class="ic"><use href="#i-apple"/></svg><span>Scarica su<strong>App Store</strong></span></span>
+              <span class="store-btn"><svg class="ic"><use href="#i-play"/></svg><span>Disponibile su<strong>Google Play</strong></span></span>
+            </div>
+            <div class="channel-note"><svg class="ic"><use href="#i-shield"/></svg> Gratuita · Registrazione in 30 secondi</div>
+          </div>
+          <div class="mini-phone" aria-hidden="true">
+            <div class="mp-status"><span>9:41</span><i></i><span>5G</span></div>
+            <div class="mp-hello">Buongiorno, Andrea</div>
+            <div class="mp-title">Il tuo prossimo<br>appuntamento</div>
+            <div class="mp-card">
+              <small>Giovedì 21 gennaio</small>
+              <b>Ore 16:30 · Marco</b>
+              <span>Taglio + barba · 50 min</span>
+            </div>
+            <div class="mp-btn">Prenota un nuovo taglio <svg class="ic"><use href="#i-arrow-right"/></svg></div>
+            <div class="mp-label">I nostri barbieri <span>Scegli il tuo</span></div>
+            <div class="mp-barber"><img src="../assets/images/team-marco.jpg" alt=""><div><b>Marco</b><span>Master barber</span></div></div>
+            <div class="mp-barber"><img src="../assets/images/team-luca.jpg" alt=""><div><b>Luca</b><span>Barbiere</span></div></div>
+            <div class="mp-tabs"><svg class="ic on"><use href="#i-calendar"/></svg><svg class="ic"><use href="#i-calendar-plus"/></svg><svg class="ic"><use href="#i-clock"/></svg><svg class="ic"><use href="#i-users"/></svg></div>
+          </div>
+        </article>
+        <article class="channel-card channel-wa">
+          <div class="channel-copy">
+            <span class="pill" style="background: rgba(243,237,227,.1); color: var(--cream);">Sito e WhatsApp</span>
+            <h3><em>Zero app,</em><br>zero registrazioni.</h3>
+            <p>Prenoti dal sito con le stesse funzioni dell’app. Per modificare o disdire ricevi un link personale su WhatsApp. E se ci scrivi, il link per prenotare arriva in automatico.</p>
+            <div class="channel-note"><svg class="ic"><use href="#i-check-circle"/></svg> Nessuna password da ricordare</div>
+          </div>
+          <div class="wa-chat" aria-hidden="true">
+            <div class="wa-bubble wa-user">Ciao! Vorrei prenotare per domani pomeriggio</div>
+            <div class="wa-bubble wa-bot">
+              <div class="wa-bot-top"><span class="brand-mark">a</span> Antimo · risposta automatica</div>
+              Certo! Scegli servizio, barbiere e orario direttamente qui:
+              <div class="wa-link">
+                <span class="wa-link-ic"><svg class="ic"><use href="#i-calendar-plus"/></svg></span>
+                <span><b>antimo.it/prenota</b><span>Prenotazione online · 30 secondi</span></span>
+              </div>
+              <span class="wa-time">09:41 ✓✓</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker"><span class="stripe"></span> Il team</div>
+          <h2>Scegli anche <em>chi te lo fa.</em></h2>
+        </div>
+        <p class="sec-note">Hai un barbiere di fiducia? Lo scegli tu, ogni volta. Non hai preferenze? Ti diamo il primo posto libero.</p>
+      </div>
+      <div class="team-grid">
+        <a class="member" href="#">
+          <div class="member-photo">
+            <span class="pill pill-ink member-badge">Titolare</span>
+            <img src="../assets/images/team-marco.jpg" alt="Marco, fondatore e master barber">
+          </div>
+          <div class="member-info">
+            <div>
+              <div class="member-name">Marco</div>
+              <div class="member-role">Fondatore &amp; master barber</div>
+              <div class="member-tags"><span class="member-tag">Taglio classico</span><span class="member-tag">Barba</span><span class="member-tag">Rasatura a rasoio</span></div>
+            </div>
+            <span class="member-go"><svg class="ic"><use href="#i-arrow-up-right"/></svg></span>
+          </div>
+        </a>
+        <a class="member" href="#">
+          <div class="member-photo">
+            <img src="../assets/images/team-luca.jpg" alt="Luca, barbiere">
+          </div>
+          <div class="member-info">
+            <div>
+              <div class="member-name">Luca</div>
+              <div class="member-role">Barbiere</div>
+              <div class="member-tags"><span class="member-tag">Fade</span><span class="member-tag">Tagli moderni</span><span class="member-tag">Styling</span></div>
+            </div>
+            <span class="member-go"><svg class="ic"><use href="#i-arrow-up-right"/></svg></span>
+          </div>
+        </a>
+        <a class="member" href="#">
+          <div class="member-photo">
+            <img src="../assets/images/team-davide.jpg" alt="Davide, barbiere" style="object-position: 50% 34%;">
+          </div>
+          <div class="member-info">
+            <div>
+              <div class="member-name">Davide</div>
+              <div class="member-role">Barbiere</div>
+              <div class="member-tags"><span class="member-tag">Rasatura tradizionale</span><span class="member-tag">Cura della barba</span></div>
+            </div>
+            <span class="member-go"><svg class="ic"><use href="#i-arrow-up-right"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Salon -->
+  <section class="salon" id="salone">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <div>
+          <div class="kicker"><span class="stripe"></span> Il salone</div>
+          <h2>Un posto dove <em>fermarsi un attimo.</em></h2>
+        </div>
+        <p class="sec-note">Luci calde, legno, pelle e la calma che serve. Il resto lo facciamo noi, con attenzione e senza fretta.</p>
+      </div>
+      <div class="salon-grid">
+        <div class="salon-photo"><img src="../assets/images/interior.jpg" alt="Interno del salone Antimo Barberia"></div>
+        <div class="salon-card">
+          <div>
+            <div class="kicker"><span class="stripe"></span> La nostra idea</div>
+            <h3>Ti ascoltiamo prima<br>di <em>prendere le forbici.</em></h3>
+            <p>Ogni testa è diversa, ogni barba anche. Per questo partiamo sempre da una domanda semplice: come ti piace portarli? Poi costruiamo insieme il taglio che ti somiglia, anche quando torni a casa.</p>
+            <div class="quote-author">
+              <span class="quote-avatar">a</span>
+              <div><strong>Antimo</strong><span>Fondatore di Antimo Barberia</span></div>
+            </div>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>3</strong><span>poltrone, tutte su appuntamento</span></div>
+            <div class="fact"><strong>5</strong><span>giorni aperti, dal martedì al sabato</span></div>
+            <div class="fact"><strong>1</strong><span>caffè offerto, se hai due minuti</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <div class="wrap reviews-grid">
+      <div class="reviews-left">
+        <div class="kicker"><span class="stripe"></span> Dicono di noi</div>
+        <h2 class="section-title">Ti siedi,<br><em>ti riconoscono.</em></h2>
+        <p>Un taglio che ti somiglia, ogni volta. È questo il punto. Il resto sono chiacchiere da poltrona.</p>
+      </div>
+      <div>
+        <div class="review-feature">
+          <div class="stars" aria-label="5 stelle su 5">
+            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+          </div>
+          <blockquote>«Sono entrato per un taglio e sono uscito con l’unica barba che riesco davvero a portare. Ti ascoltano prima di prendere le forbici.»</blockquote>
+          <div class="review-person">
+            <span class="avatar">AR</span>
+            <div><strong>Andrea R.</strong><span>Taglio + barba · con Marco</span></div>
+          </div>
+        </div>
+        <div class="review-small-grid">
+          <div class="review-small">
+            <div class="stars" aria-label="5 stelle su 5">
+              <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+            </div>
+            <p>«Prenoto dal telefono in due tocchi e, se cambiano i piani, sposto tutto senza telefonare a nessuno.»</p>
+            <div class="review-person">
+              <span class="avatar dark">MC</span>
+              <div><strong>Matteo C.</strong><span>Taglio classico · con Luca</span></div>
+            </div>
+          </div>
+          <div class="review-small">
+            <div class="stars" aria-label="5 stelle su 5">
+              <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+            </div>
+            <p>«Finalmente un posto dove sai già chi ti taglia e quanto aspetti. Un lusso semplice.»</p>
+            <div class="review-person">
+              <span class="avatar green">EB</span>
+              <div><strong>Elena B.</strong><span>Taglio bambino · con Davide</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="domande">
+    <div class="wrap faq-grid">
+      <div class="faq-left">
+        <div class="kicker"><span class="stripe"></span> Domande frequenti</div>
+        <h2 class="section-title">Prima di<br><em>prenotare.</em></h2>
+        <p>Le risposte alle domande che ci fanno più spesso. Se ne hai un’altra, scrivici su WhatsApp: rispondiamo noi.</p>
+        <a class="link-arrow" href="#">Scrivici su WhatsApp <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Devo scaricare l’app per prenotare? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-a">No. Puoi prenotare direttamente dal sito, con le stesse funzioni dell’app. In alternativa scarica l’app Antimo da App Store o Google Play, oppure scrivici su WhatsApp: il link per prenotare ti arriva in automatico.</div>
+        </details>
+        <details>
+          <summary>Come sposto o disdico un appuntamento? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-a">Dall’app, nella sezione “Le mie prenotazioni”, trovi i pulsanti per spostare o disdire. Se hai prenotato dal sito, ricevi su WhatsApp un link personale per farlo senza registrarti. Le richieste vengono inviate al salone per la conferma.</div>
+        </details>
+        <details>
+          <summary>Posso scegliere da quale barbiere andare? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-a">Certo. Durante la prenotazione puoi selezionare Marco, Luca o Davide e vedere solo gli orari disponibili per lui. Se non hai preferenze, ti assegniamo il primo posto libero.</div>
+        </details>
+        <details>
+          <summary>Riceverò un promemoria prima dell’appuntamento? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-a">Sì. Se prenoti dall’app, il promemoria arriva come notifica sul telefono. Se prenoti dal sito o da WhatsApp, lo ricevi su WhatsApp il giorno prima.</div>
+        </details>
+        <details>
+          <summary>Cosa succede se ho prenotato dal sito e cambio idea? <span class="faq-plus"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-a">Apri il link ricevuto su WhatsApp, scegli “Sposta” o “Disdici” e indica il nuovo orario o il motivo. Il salone riceve la richiesta e ti conferma la modifica direttamente su WhatsApp.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + Footer -->
+  <section class="cta-footer" id="contatti">
+    <div class="wrap">
+      <div class="cta-grid">
+        <div>
+          <div class="kicker kicker-light"><span class="stripe" style="background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px)"></span> Antimo Barberia · Milano</div>
+          <h2>Ci vediamo<br><em>in poltrona.</em></h2>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="#">Prenota online <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-outline-light btn-lg" href="#"><svg class="ic" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Scrivici su WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-cols">
+          <div class="contact-block">
+            <h4>Dove siamo</h4>
+            <p>Via Roma 12<br>20121 Milano MI</p>
+            <a class="small-link" href="#">Indicazioni <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <div class="contact-block">
+            <h4>Orari</h4>
+            <div class="hours-row"><span>Martedì – Venerdì</span><span>9:00 – 20:00</span></div>
+            <div class="hours-row"><span>Sabato</span><span>9:00 – 18:00</span></div>
+            <div class="hours-row"><span>Domenica – Lunedì</span><span>Chiuso</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="footer-left">
+          <span class="brand-mark">a</span>
+          <span class="brand-text"><span class="brand-name">antimo</span><span class="brand-sub"><span class="stripe" style="background: repeating-linear-gradient(115deg, #f3ede3 0 4px, var(--accent) 4px 8px, #f3ede3 8px 12px)"></span> Barberia</span></span>
+          <span style="margin-left: 12px;">© 2026 Antimo Barberia · P.IVA 00000000000</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Instagram</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookie</a>
+          <a href="#">Termini</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+</body>
+</html>
